@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%230e2a1c%27%2F%3E%3Cpath%20d%3D%27M0%2050%20L14%2036%20L24%2045%20L35%2031%20L46%2043%20L54%2037%20L64%2045%20V64%20H0%20Z%27%20fill%3D%27%231d6b3c%27%2F%3E%3Cpath%20d%3D%27M9%2042%20Q30%2010%2052%2032%27%20fill%3D%27none%27%20stroke%3D%27%23f2f7ee%27%20stroke-width%3D%272.6%27%20stroke-dasharray%3D%273.5%204%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M43%2016%20L57%2025%20L47.5%2028.5%20L45.5%2035%20L42.5%2029.5%20L35.5%2028.5%20Z%27%20fill%3D%27%23f2f7ee%27%2F%3E%3Cpath%20d%3D%27M17%2015.5c-1.8-2.6-6-1.2-6%201.7%200%202.6%203.4%204.4%206%206.3%202.6-1.9%206-3.7%206-6.3%200-2.9-4.2-4.3-6-1.7z%27%20fill%3D%27%23c75b32%27%2F%3E%3Crect%20y%3D%2752%27%20width%3D%2764%27%20height%3D%275%27%20fill%3D%27%23f2c230%27%2F%3E%3Crect%20y%3D%2757%27%20width%3D%2764%27%20height%3D%273.5%27%20fill%3D%27%231d4e89%27%2F%3E%3Crect%20y%3D%2760.5%27%20width%3D%2764%27%20height%3D%273.5%27%20fill%3D%27%23c0392b%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0e2a1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ecuador-Flugtracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ecuador-Flugtracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+</style>
+<style>
+  :root{
+    --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe2; --ink:#14211a; --muted:#5a6d61;
+    --line:#cfdacf; --green:#14532d; --green2:#1d6b3c; --lime:#c8e64a; --terra:#c75b32;
+    --amber:#b7791f; --amber-bg:#fdf3d7; --good:#177245; --good-bg:#e2f2e4;
+    --hero:#0e2a1c; --hero-ink:#f2f7ee; --hero-muted:#a9c2ae;
+    --shadow:0 10px 30px rgba(20,50,35,.10);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c130f; --surface:#16211a; --surface2:#1c2a20; --ink:#eaf2ea; --muted:#9db3a4;
+      --line:#2a3d2f; --green:#7fc98f; --green2:#5fb873; --lime:#c8e64a; --terra:#e07a4e;
+      --amber:#e8b34b; --amber-bg:#2e2712; --good:#6fce93; --good-bg:#17301f;
+      --hero:#0a1f14; --hero-ink:#f2f7ee; --hero-muted:#9db8a2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--hero);color:var(--hero-ink);margin:0 -16px;padding:22px 20px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+  @media(min-width:760px){.hero{margin:16px 0 0;border-radius:28px;padding:32px 40px 34px}}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:44px solid rgba(200,230,74,.14)}
+  .hero .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .hero h1{margin:6px 0 4px;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+  .hero p.lead{margin:0;color:var(--hero-muted);max-width:34rem;font-size:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .chip{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+  .chip b{color:var(--lime)}
+  .route-arc{margin-top:22px;position:relative;z-index:1}
+  .route-arc svg{width:100%;height:auto;display:block}
+  .arc-labels{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.95rem;margin-top:2px}
+  .arc-labels small{display:block;font-family:"Archivo",sans-serif;font-weight:500;color:var(--hero-muted);font-size:.78rem}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:34px}
+  h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+
+  /* ---------- Price toggle ---------- */
+  .toggle{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.toggle button[aria-pressed="true"]{background:var(--lime);color:#14211a}}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .toolbar .stand{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Flight cards ---------- */
+  .flights{display:grid;gap:22px;max-width:820px}
+  .flight .rank{position:absolute;top:18px;right:20px;font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--muted);font-size:.9rem}
+  .src{margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .src b{color:var(--ink)}
+  .hist-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.93rem}
+  .hist-table th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .hist-table td{padding:9px 6px;border-bottom:1px dashed var(--line)}
+  .hist-table td.price-cell{font-family:"IBM Plex Mono",monospace;font-weight:700;text-align:right;white-space:nowrap}
+  .hist-table th:last-child{text-align:right}
+  .hist-table tr.next td{color:var(--muted)}
+  .flight{position:relative;display:flex;flex-direction:column}
+  .flight.best{outline:2px solid var(--lime);outline-offset:-2px}
+  .badge{position:absolute;top:-12px;left:18px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .badge.best{background:var(--lime);color:#1c2b10}
+  .badge.rec{background:var(--terra);color:#fff}
+  .flight .route{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .flight .code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.7rem;letter-spacing:-.02em}
+  .flight .arrow{color:var(--terra);font-weight:900;font-size:1.3rem}
+  .flight .city{color:var(--muted);font-weight:600}
+  .flight .dates{margin-top:2px;font-weight:600}
+  .flight .dates span{color:var(--muted);font-weight:500}
+  .price{margin:16px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price .amount{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,8vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+  .price .per{color:var(--muted);font-weight:600}
+  .delta{font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+  .delta.good{background:var(--good-bg);color:var(--good)}
+  .facts{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:.95rem}
+  .facts li{display:flex;gap:10px}
+  .facts .k{color:var(--muted);min-width:7.2rem;font-weight:600}
+  .verdict{margin-top:auto;padding-top:16px;font-size:.95rem}
+  .verdict p{margin:0;background:var(--surface2);border-radius:14px;padding:12px 14px}
+
+  /* ---------- Compare ---------- */
+  .compare{display:grid;gap:12px}
+  .row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px}
+  @media(min-width:700px){.row{grid-template-columns:1.4fr 1fr auto;align-items:center;gap:18px}}
+  .row .r-route{font-weight:800;font-size:1.05rem}
+  .row .r-route .mono{color:var(--green)}
+  .row .r-note{color:var(--muted);font-size:.92rem}
+  .row .r-price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;white-space:nowrap}
+  .row .r-price small{display:block;font-family:"Archivo",sans-serif;font-weight:600;color:var(--muted);font-size:.78rem;text-align:right}
+  @media(max-width:699px){.row .r-price small{text-align:left}}
+  .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--green2)}
+  .bar i.terra{background:var(--terra)}
+  .bar i.grey{background:var(--muted);opacity:.55}
+
+  /* ---------- History ---------- */
+  .history-grid{display:grid;gap:16px}
+  @media(min-width:820px){.history-grid{grid-template-columns:1.6fr 1fr}}
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .stat-list{display:grid;gap:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat .s-label{color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .stat .s-value{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:700;margin-top:2px}
+  .stat .s-note{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Window / alerts ---------- */
+  .grid2{display:grid;gap:16px}
+  @media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+  .window{display:grid;gap:10px;margin-top:6px}
+  .win{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:12px 14px}
+  .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+  .dot.open{background:var(--good)}
+  .dot.closed{background:var(--amber)}
+  .win b{display:block}
+  .win span{color:var(--muted);font-size:.92rem}
+  .alert-rules{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+  .alert-rules li{display:flex;gap:12px;align-items:flex-start}
+  .alert-rules .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  @media (prefers-color-scheme:dark){.alert-rules .n{background:var(--lime);color:#14211a}}
+  .alert-rules p{margin:2px 0 0}
+  .alert-rules .hint{color:var(--muted);font-size:.9rem}
+  .note{background:var(--amber-bg);border:1px solid var(--amber);border-radius:16px;padding:14px 18px;font-size:.95rem;margin-top:16px}
+  .note b{color:var(--amber)}
+  footer{margin-top:40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+
+  /* ---------- Logo + Sprachumschalter ---------- */
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:14px;position:relative;z-index:2;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{width:56px;height:56px;flex:none;border-radius:15px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .logo svg{display:block;width:100%;height:100%}
+  .brand-text{font-weight:900;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+  .brand-text small{display:block;color:var(--hero-muted);font-weight:600;font-size:.84rem;letter-spacing:0}
+  .lang-switch{display:inline-flex;gap:4px;padding:5px;border-radius:999px;flex:none;
+    background:rgba(242,247,238,.14);border:1px solid rgba(255,255,255,.32);
+    backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.22)}
+  .lang-switch button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;
+    color:var(--hero-ink);font:inherit;font-weight:800;font-size:.85rem;padding:7px 13px 7px 8px;
+    border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
+  .lang-switch button[aria-pressed="true"]{background:rgba(242,247,238,.94);color:#14211a}
+  .lang-switch button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .flag{width:27px;height:19px;border-radius:5px;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+  .flag svg{display:block;width:100%;height:100%}
+  @media(max-width:620px){.brand-text{display:none}.logo{width:50px;height:50px}}
+  @media (prefers-reduced-motion:reduce){.lang-switch button{transition:none}}
+
+  /* ---------- Google-Flights-Link ---------- */
+  .gf{margin-top:16px}
+  .gf-btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#fff;
+    font-weight:800;font-size:.98rem;text-decoration:none;padding:12px 20px;border-radius:999px;
+    box-shadow:0 6px 18px rgba(20,50,35,.18)}
+  .gf-btn:hover{background:var(--green2)}
+  .gf-btn:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .gf-btn svg{flex:none}
+  @media (prefers-color-scheme:dark){.gf-btn{background:var(--lime);color:#14211a}.gf-btn:hover{background:#d8f07a}}
+  @media(max-width:620px){.gf-btn{display:flex;justify-content:center}}
+  .gf-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+
+  /* ---------- Benachrichtigungen ---------- */
+  .notif{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .notif-head{display:flex;align-items:center;gap:10px;font-weight:800}
+  .notif-head .bell{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;color:var(--green)}
+  .notif p{color:var(--muted);font-size:.92rem;margin:8px 0 12px}
+  .notif-btn{border:0;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:.95rem;
+    padding:11px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  @media (prefers-color-scheme:dark){.notif-btn{background:var(--lime);color:#14211a}}
+  .notif-btn:disabled{opacity:.6;cursor:default}
+  .notif-btn:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .notif-status{font-size:.9rem;font-weight:700;margin-top:10px;color:var(--muted)}
+  .notif-status[data-state="granted"]{color:var(--good)}
+  .notif-status[data-state="denied"],.notif-status[data-state="unsupported"]{color:var(--amber)}
+  .notif .notif-honest{font-size:.85rem;margin:6px 0 0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="logo" role="img" aria-label="Logo: Flugzeug über den Anden mit ecuadorianischer Flagge">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs><clipPath id="logo-clip"><rect width="64" height="64" rx="14"/></clipPath></defs>
+            <g clip-path="url(#logo-clip)">
+              <rect width="64" height="64" fill="#0e2a1c"/>
+              <path d="M0 50 L14 36 L24 45 L35 31 L46 43 L54 37 L64 45 V64 H0 Z" fill="#1d6b3c"/>
+              <path d="M9 42 Q30 10 52 32" fill="none" stroke="#f2f7ee" stroke-width="2.6" stroke-dasharray="3.5 4" stroke-linecap="round"/>
+              <path d="M43 16 L57 25 L47.5 28.5 L45.5 35 L42.5 29.5 L35.5 28.5 Z" fill="#f2f7ee"/>
+              <path d="M17 15.5c-1.8-2.6-6-1.2-6 1.7 0 2.6 3.4 4.4 6 6.3 2.6-1.9 6-3.7 6-6.3 0-2.9-4.2-4.3-6-1.7z" fill="#c75b32"/>
+              <rect y="52" width="64" height="5" fill="#f2c230"/>
+              <rect y="57" width="64" height="3.5" fill="#1d4e89"/>
+              <rect y="60.5" width="64" height="3.5" fill="#c0392b"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">Ecuador-Flugtracker<small>Leon &amp; Ana</small></span>
+      </div>
+      <div class="lang-switch" role="group" id="lang-switch" aria-label="Sprache wählen">
+        <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">
+          <span class="flag" aria-hidden="true"><svg viewBox="0 0 27 19"><rect width="27" height="6.34" fill="#1a1a1a"/><rect y="6.33" width="27" height="6.34" fill="#c22f2f"/><rect y="12.66" width="27" height="6.34" fill="#f2c230"/></svg></span>DE
+        </button>
+        <button type="button" data-lang="es" aria-pressed="false" aria-label="Español (Ecuador)">
+          <span class="flag" aria-hidden="true"><svg viewBox="0 0 27 19"><rect width="27" height="9.5" fill="#f2c230"/><rect y="9.5" width="27" height="4.75" fill="#1d4e89"/><rect y="14.25" width="27" height="4.75" fill="#c0392b"/><ellipse cx="13.5" cy="9.5" rx="3.1" ry="3.9" fill="#e8dcc0" stroke="#8a6d3b" stroke-width=".7"/><path d="M11.2 11.6 L13.5 7.6 L15.8 11.6 Z" fill="#1d6b3c"/><circle cx="13.5" cy="6.9" r="1" fill="#c75b32"/></svg></span>ES
+        </button>
+      </div>
+    </div>
+    <div class="kicker">Flugpreise im Blick</div>
+    <h1>Ecuador, so günstig<br>wie möglich.</h1>
+    <p class="lead">Zwei Wochen Ecuador im Spätherbst/Winter 2027 — wir beobachten die Preise ab Frankfurt und Amsterdam und schlagen zu, wenn es sich richtig lohnt.</p>
+    <div class="chips">
+      <span class="chip"><b>2</b> Personen</span>
+      <span class="chip">ca. <b>2 Wochen</b></span>
+      <span class="chip">Herbst/Winter <b>2027</b></span>
+      <span class="chip">Ziel: <b>Guayaquil oder Quito</b></span>
+      <span class="chip">Abflug: <b>Frankfurt / Amsterdam</b></span>
+    </div>
+    <div class="route-arc" aria-hidden="true">
+      <svg viewBox="0 0 640 90" fill="none">
+        <path d="M20 78 Q 320 -30 620 78" stroke="#c8e64a" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <circle cx="20" cy="78" r="6" fill="#c8e64a"/>
+        <circle cx="620" cy="78" r="6" fill="#e07a4e"/>
+        <path d="M312 18 l16 6 -16 6 4-6z" fill="#f2f7ee" transform="rotate(8 320 24)"/>
+      </svg>
+      <div class="arc-labels">
+        <div>FRA · AMS<small>Frankfurt / Amsterdam</small></div>
+        <div style="text-align:right">GYE · UIO<small>Guayaquil / Quito</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TOP FLIGHTS ================= -->
+  <section aria-labelledby="top-h">
+    <h2 id="top-h">Alle Flugoptionen</h2>
+    <p class="sub" id="options-sub" data-dyn></p>
+
+    <div class="flights" id="flights"></div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Routen &amp; Flughäfen im Vergleich</h2>
+    <p class="sub">Ab Leverkusen lohnen sich Frankfurt und Amsterdam. Düsseldorf und Köln schauen wir nur an, wenn sie deutlich günstiger werden.</p>
+    <div class="compare" id="compare"></div>
+  </section>
+
+  <!-- ================= HISTORY ================= -->
+  <section aria-labelledby="hist-h">
+    <h2 id="hist-h">Preisverlauf</h2>
+    <p class="sub" id="hist-sub" data-dyn></p>
+    <div class="history-grid">
+      <div class="card chart-wrap">
+        <div id="price-chart"></div>
+        <table class="hist-table" aria-label="Alle Preismessungen">
+          <thead><tr><th>Datum</th><th>Route (Bestpreis)</th><th>Preis für 2</th></tr></thead>
+          <tbody id="hist-rows"></tbody>
+        </table>
+      </div>
+      <div class="stat-list">
+        <div class="stat">
+          <div class="s-label">Aktueller Bestpreis</div>
+          <div class="s-value" id="stat-best" data-dyn></div>
+          <div class="s-note" id="stat-best-note" data-dyn></div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Nächste Prüfung</div>
+          <div class="s-value" id="stat-next" data-dyn></div>
+          <div class="s-note" id="countdown">alle zwei Wochen, automatisch</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Alarm-Schwelle</div>
+          <div class="s-value" id="stat-alarm" data-dyn></div>
+          <div class="s-note" id="stat-alarm-note" data-dyn></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WINDOW + ALERTS ================= -->
+  <section aria-labelledby="win-h">
+    <div class="grid2">
+      <div class="card">
+        <h2 id="win-h">Was schon buchbar ist</h2>
+        <p class="sub">Ehrlich gesagt: Der Winter ist noch nicht komplett offen.</p>
+        <div class="window" id="window"></div>
+      </div>
+
+      <div class="card">
+        <h2>Wann wir uns melden</h2>
+        <p class="sub">Kein Spam — nur, wenn es sich wirklich lohnt.</p>
+        <ol class="alert-rules">
+          <li><span class="n">1</span><p><b>Mindestens 100&nbsp;€ günstiger</b><br><span class="hint" id="alert-rule-1" data-dyn></span></p></li>
+          <li><span class="n">2</span><p><b>Deutlich bessere Route</b><br><span class="hint">Zum Beispiel nur 1 Stopp zum gleichen oder niedrigeren Preis.</span></p></li>
+          <li><span class="n">3</span><p><b>Winterdaten werden buchbar</b><br><span class="hint">Ende Nov 2027 – Jan 2028 öffnet sich und wird sofort verglichen.</span></p></li>
+        </ol>
+        <div class="notif">
+          <div class="notif-head">
+            <span class="bell" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <span>Preisalarm-Benachrichtigungen</span>
+          </div>
+          <p id="notif-text" data-dyn></p>
+          <button class="notif-btn" id="notif-btn" type="button">Benachrichtigungen aktivieren</button>
+          <div class="notif-status" id="notif-status" role="status"></div>
+          <p class="notif-honest">Ehrlich gesagt: Benachrichtigungen kommen nur, wenn diese Seite geöffnet ist oder als App auf dem Homescreen installiert wurde und du die Erlaubnis erteilt hast. Ohne geöffnete Seite kann sie im Hintergrund nichts senden.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note"><b>Vor dem Buchen prüfen:</b> In den geprüften Tarifen war Aufgabegepäck nicht ausgewiesen. Ob Koffer inklusive sind oder extra kosten, klären wir vor jeder Buchung — sonst wird der „günstigste“ Flug schnell teurer als gedacht.</div>
+  </section>
+
+  <footer id="page-footer" data-dyn></footer>
+</main>
+
+<script>
+  /* ============================================================
+     DATENQUELLE: preise.json  (im selben Ordner wie diese Seite)
+     ------------------------------------------------------------
+     Für ein Preis-Update NUR preise.json ändern — diese Seite
+     berechnet und rendert den Rest selbst:
+       - Optionen sortiert (günstigste zuerst), "Günstigster Flug"-
+         Badge automatisch aus dem Preis, "Empfohlen" aus dem
+         Feld "empfohlen": true
+       - Preis pro Person, Nächte, Differenz zum günstigsten Flug
+       - Google-Flights-Links aus Route + Daten (+ Airline)
+       - Preisverlauf-Chart: Achsen/Wertebereich skalieren sich
+         automatisch an alle Messpunkte (egal ob Preise stark
+         fallen oder steigen), Alarm-Linie aus "alarmSchwelle",
+         Punkte/Beschriftungen automatisch, Tabelle synchron
+       - Bestpreis, Alarm-Schwelle, Stand + nächste Prüfung,
+         Countdown und Benachrichtigungslogik
+     Schema von preise.json:
+       stand             "JJJJ-MM-TT"  Stand der verifizierten Suche
+       naechstePruefung  "JJJJ-MM-TT"
+       alarmSchwelle     Zahl (EUR, gesamt für alle Personen)
+       personen          Zahl (Standard 2)
+       messpunkte[]      { datum, preis (gesamt), route, label? }
+                         -> bei jeder Prüfung einen Punkt anhängen
+       optionen[]        { id, empfohlen, anbieter (oder null),
+                           airline (oder null, für Google Flights),
+                           von/nach { code, stadt {de, es} },
+                           hinflug, rueckflug ("JJJJ-MM-TT"),
+                           stopps (Zahl), stoppOrt {de,es}|null,
+                           reisezeit {de,es}|null,
+                           preisGesamt (EUR für alle Personen),
+                           gepaeck "nichtAusgewiesen" | {de,es},
+                           quelle, bewertung {titel,text} (optional) }
+       vergleichExtra[]  zusätzliche Vergleichszeilen (z. B. DUS/CGN)
+       buchbar           { offen {titel,text}, geschlossen {...} }
+     Geladen wird per fetch relativ zur Seite mit Cache-Buster.
+     Ist preise.json nicht erreichbar (z. B. in der Vorschau),
+     greift der eingebettete Fallback unten (aktueller Stand) —
+     die Seite ist nie leer. Fallback bei Updates NICHT anfassen,
+     nur preise.json pflegen.
+     ============================================================ */
+  var FALLBACK_DATA = {
+  "stand": "2026-12-15",
+  "naechstePruefung": "2026-12-29",
+  "alarmSchwelle": 1847,
+  "personen": 2,
+  "messpunkte": [
+    {
+      "datum": "2026-12-15",
+      "preis": 1947,
+      "route": "FRA → UIO",
+      "label": "Baseline"
+    }
+  ],
+  "optionen": [
+    {
+      "id": "fra-uio",
+      "empfohlen": false,
+      "anbieter": null,
+      "airline": null,
+      "von": {
+        "code": "FRA",
+        "stadt": {
+          "de": "Frankfurt",
+          "es": "Fráncfort"
+        }
+      },
+      "nach": {
+        "code": "UIO",
+        "stadt": {
+          "de": "Quito",
+          "es": "Quito"
+        }
+      },
+      "hinflug": "2027-10-19",
+      "rueckflug": "2027-11-02",
+      "stopps": 2,
+      "stoppOrt": null,
+      "reisezeit": {
+        "de": "über 22 Stunden",
+        "es": "más de 22 horas"
+      },
+      "preisGesamt": 1947,
+      "gepaeck": "nichtAusgewiesen",
+      "quelle": "Google Flights",
+      "bewertung": {
+        "titel": {
+          "de": "Der Preis-Champion",
+          "es": "El campeón en precio"
+        },
+        "text": {
+          "de": "— aber die Anreise ist lang und mit zwei Umstiegen anstrengend. Gut als Maßstab, nicht unbedingt als Buchung.",
+          "es": "— pero el viaje es largo y con dos escalas se hace pesado. Bueno como referencia, no necesariamente para reservar."
+        }
+      }
+    },
+    {
+      "id": "ams-gye",
+      "empfohlen": true,
+      "anbieter": "Air Europa",
+      "airline": "Air Europa",
+      "von": {
+        "code": "AMS",
+        "stadt": {
+          "de": "Amsterdam",
+          "es": "Ámsterdam"
+        }
+      },
+      "nach": {
+        "code": "GYE",
+        "stadt": {
+          "de": "Guayaquil",
+          "es": "Guayaquil"
+        }
+      },
+      "hinflug": "2027-10-24",
+      "rueckflug": "2027-11-07",
+      "stopps": 1,
+      "stoppOrt": {
+        "de": "Madrid",
+        "es": "Madrid"
+      },
+      "reisezeit": null,
+      "preisGesamt": 1976,
+      "gepaeck": "nichtAusgewiesen",
+      "quelle": "Google Flights",
+      "bewertung": {
+        "titel": {
+          "de": "Unser Favorit:",
+          "es": "Nuestro favorito:"
+        },
+        "text": {
+          "de": "Für 29 € mehr gibt es nur einen Stopp statt zwei — deutlich entspannter anzukommen.",
+          "es": "Por 29 € más hay solo una escala en vez de dos: se llega mucho más relajado."
+        }
+      }
+    }
+  ],
+  "vergleichExtra": [
+    {
+      "route": "DUS / CGN",
+      "titel": {
+        "de": "Düsseldorf / Köln",
+        "es": "Düsseldorf / Colonia"
+      },
+      "notiz": {
+        "de": "In Stichproben 400–700 € teurer als FRA/AMS — aktuell keine Option.",
+        "es": "En las muestras, 400–700 € más caro que FRA/AMS: por ahora no es opción."
+      },
+      "preisText": "+400–700 €",
+      "preisNotiz": {
+        "de": "gegenüber FRA/AMS",
+        "es": "frente a FRA/AMS"
+      },
+      "balkenProzent": 72
+    }
+  ],
+  "buchbar": {
+    "offen": {
+      "titel": {
+        "de": "Oktober bis 09.11.2027 — buchbar & verglichen",
+        "es": "Octubre hasta el 09.11.2027 — reservable y comparado"
+      },
+      "text": {
+        "de": "Beide Top-Optionen oben liegen in diesem Fenster.",
+        "es": "Las dos mejores opciones de arriba están en este periodo."
+      }
+    },
+    "geschlossen": {
+      "titel": {
+        "de": "Ende November 2027 bis Januar 2028 — noch nicht buchbar",
+        "es": "Finales de noviembre de 2027 a enero de 2028 — aún no reservable"
+      },
+      "text": {
+        "de": "Weiter als bis 09.11.2027 war bei der Suche noch nichts freigeschaltet. Sobald die Winterdaten öffnen, vergleichen wir sie mit — das kann günstiger werden.",
+        "es": "En la búsqueda aún no había nada disponible más allá del 09.11.2027. En cuanto se abran las fechas de invierno, las compararemos: puede salir más barato."
+      }
+    }
+  }
+};
+
+  /* ---------- Dynamische Texte (aus preise.json gerendert) ---------- */
+  var UI = {
+    de: {
+      title: 'Ecuador-Flugtracker', langLabel: 'Sprache wählen',
+      logoLabel: 'Logo: Flugzeug über den Anden mit ecuadorianischer Flagge',
+      tableLabel: 'Alle Preismessungen', baseline: 'Baseline', nextCheck: 'nächste Prüfung',
+      optionsSub: function(d){ return 'Sortiert nach Preis, günstigste zuerst · Stand der verifizierten Suche: ' + d + ' · alle Preise Hin- und Rückflug'; },
+      bestBadge: 'Günstigster Flug', recBadge: 'Empfohlen', nights: 'Nächte',
+      totalFor: function(n, pp){ return 'gesamt für ' + n + ' Personen · ' + pp + ' pro Person'; },
+      baselineDelta: 'Baseline — unser Startpreis', bestDelta: 'Aktuell der günstigste Preis',
+      onlyMore: function(d){ return 'nur +' + d + ' gegenüber dem günstigsten'; },
+      more: function(d){ return '+' + d + ' gegenüber dem günstigsten'; },
+      kAnbieter: 'Anbieter', kRoute: 'Route', kDaten: 'Daten', kStopps: 'Stopps',
+      kReisezeit: 'Reisezeit', kPreis: 'Preis', kGepaeck: 'Gepäck',
+      anbieterUnbekannt: 'Airline aus der Suche nicht bekannt — über Google Flights gefunden',
+      andBack: 'und zurück', direct: 'Direktflug',
+      stops: function(n, ort){ return n + (n === 1 ? ' Stopp' : ' Stopps') + (ort ? ' in ' + ort : ''); },
+      reisezeitUnbekannt: 'in der Suche nicht festgehalten',
+      priceFact: function(total, n, pp){ return total + ' gesamt für ' + n + ' · ' + pp + ' pro Person'; },
+      gepaeckNicht: 'Aufgabegepäck im geprüften Tarif nicht ausgewiesen',
+      source: function(q, d){ return 'Quelle: <b>verifizierte Suche (' + esc(q) + ')</b> · geprüft am <b>' + d + '</b>'; },
+      gfBtn: 'Bei Google Flights ansehen',
+      gfNote: function(d){ return 'Öffnet die Suche für diese Route und Daten in neuem Tab · Preis kann bei Google Flights aktuell abweichen · Stand der Prüfung: ' + d; },
+      verdictBest: 'Der günstigste Preis aktuell.',
+      verdictRec: 'Unsere Empfehlung für diese Reise.',
+      verdictOther: 'Alternative im Vergleich.',
+      compareNoteBest: function(stops, rz){ return 'Günstigster Preis' + (stops ? ', aber ' + stops : '') + (rz ? ' und ' + rz + ' Reisezeit' : '') + '.'; },
+      compareNoteRec: function(anbieter, stops){ return 'Empfohlen: ' + (anbieter ? anbieter + ', ' : '') + stops + '.'; },
+      compareNoteOther: function(stops){ return stops + '.'; },
+      comparePriceNote: function(pp){ return 'für beide · ' + pp + ' p. P.'; },
+      histSub: function(d){ return 'Wir prüfen alle zwei Wochen und tragen jeden neuen Bestpreis hier ein. Startpunkt ist die Baseline vom ' + d + '.'; },
+      bestNote: function(pp, route){ return 'gesamt für beide · ' + pp + ' pro Person · ' + route; },
+      alarmNote: function(diff){ return diff + ' unter der Baseline — dann melden wir uns sofort'; },
+      alarmLine: function(p){ return 'Alarm ab ' + p; },
+      chartAria: function(p, d){ return 'Preisverlauf-Chart, aktueller Bestpreis ' + p + ', Baseline vom ' + d; },
+      countdownDays: function(n){ return 'in ' + n + ' Tagen · danach alle zwei Wochen'; },
+      countdownTomorrow: 'morgen · danach alle zwei Wochen', countdownToday: 'heute fällig',
+      countdownDue: 'Prüfung fällig — neuer Stand folgt',
+      alertRule1: function(p){ return 'Bestpreis fällt auf ' + p + ' oder darunter.'; },
+      notifText: function(p){ return 'Wir melden uns per Browser-Benachrichtigung, sobald der Bestpreis auf ' + p + ' oder darunter fällt oder ein neuer günstigerer Preis gefunden wird.'; },
+      footer: function(stand, next){ return 'Ecuador-Flugtracker für Leon & Ana · Preise: verifizierte Suche vom ' + stand + ', gesamt für 2 Personen, Hin- und Rückflug · Nächste automatische Prüfung: ' + next; },
+      notifEnable: 'Benachrichtigungen aktivieren', notifEnabled: 'Benachrichtigungen aktiv ✓',
+      notifBlocked: 'Benachrichtigungen blockiert', notifUnsupportedBtn: 'Nicht unterstützt',
+      statusDefault: 'Noch nicht aktiviert.', statusGranted: 'Aktiv — wir melden uns beim Preisalarm.',
+      statusDenied: 'Blockiert — bitte in den Browser-Einstellungen für diese Seite erlauben.',
+      statusUnsupported: 'Dieser Browser unterstützt keine Benachrichtigungen. Auf dem iPhone: Seite zum Homescreen hinzufügen und von dort öffnen.',
+      alarmTitle: 'Preisalarm: Ecuador-Flüge',
+      alarmBodyUnder: function(p, r, t){ return 'Neuer Bestpreis: ' + p + ' für 2 Personen (' + r + ') — unter der Alarm-Schwelle von ' + t + '!'; },
+      alarmBodyCheaper: function(p, r){ return 'Neuer Bestpreis: ' + p + ' für 2 Personen (' + r + ') — günstiger als zuletzt gesehen.'; },
+      confirmTitle: 'Benachrichtigungen aktiv',
+      confirmBody: function(p, t){ return 'Wir melden uns, sobald der Bestpreis auf ' + t + ' oder darunter fällt. Aktueller Bestpreis: ' + p + '.'; }
+    },
+    es: {
+      title: 'Rastreador de vuelos a Ecuador', langLabel: 'Elegir idioma',
+      logoLabel: 'Logo: avión sobre los Andes con la bandera de Ecuador',
+      tableLabel: 'Todas las mediciones de precio', baseline: 'Precio inicial', nextCheck: 'próxima revisión',
+      optionsSub: function(d){ return 'Ordenadas por precio, la más barata primero · Búsqueda verificada el ' + d + ' · todos los precios ida y vuelta'; },
+      bestBadge: 'Vuelo más barato', recBadge: 'Recomendado', nights: 'noches',
+      totalFor: function(n, pp){ return 'en total para ' + n + ' personas · ' + pp + ' por persona'; },
+      baselineDelta: 'Precio inicial — nuestro punto de partida', bestDelta: 'Actualmente el precio más bajo',
+      onlyMore: function(d){ return 'solo +' + d + ' más que el más barato'; },
+      more: function(d){ return '+' + d + ' más que el más barato'; },
+      kAnbieter: 'Proveedor', kRoute: 'Ruta', kDaten: 'Fechas', kStopps: 'Escalas',
+      kReisezeit: 'Duración del viaje', kPreis: 'Precio', kGepaeck: 'Equipaje',
+      anbieterUnbekannt: 'Aerolínea no identificada en la búsqueda — encontrado en Google Flights',
+      andBack: 'y vuelta', direct: 'Vuelo directo',
+      stops: function(n, ort){ return n + (n === 1 ? ' escala' : ' escalas') + (ort ? ' en ' + ort : ''); },
+      reisezeitUnbekannt: 'no registrado en la búsqueda',
+      priceFact: function(total, n, pp){ return total + ' en total para ' + n + ' · ' + pp + ' por persona'; },
+      gepaeckNicht: 'Equipaje facturado no indicado en la tarifa revisada',
+      source: function(q, d){ return 'Fuente: <b>búsqueda verificada (' + esc(q) + ')</b> · revisado el <b>' + d + '</b>'; },
+      gfBtn: 'Ver en Google Flights',
+      gfNote: function(d){ return 'Abre la búsqueda de esta ruta y fechas en una pestaña nueva · El precio en Google Flights puede variar actualmente · Revisado el ' + d; },
+      verdictBest: 'El precio más bajo actualmente.',
+      verdictRec: 'Nuestra recomendación para este viaje.',
+      verdictOther: 'Alternativa en comparación.',
+      compareNoteBest: function(stops, rz){ return 'El precio más bajo' + (stops ? ', pero ' + stops : '') + (rz ? ' y ' + rz + ' de viaje' : '') + '.'; },
+      compareNoteRec: function(anbieter, stops){ return 'Recomendado: ' + (anbieter ? anbieter + ', ' : '') + stops + '.'; },
+      compareNoteOther: function(stops){ return stops + '.'; },
+      comparePriceNote: function(pp){ return 'para los dos · ' + pp + ' por persona'; },
+      histSub: function(d){ return 'Revisamos cada dos semanas y anotamos aquí cada nuevo mejor precio. El punto de partida es el precio inicial del ' + d + '.'; },
+      bestNote: function(pp, route){ return 'en total para los dos · ' + pp + ' por persona · ' + route; },
+      alarmNote: function(diff){ return diff + ' por debajo del precio inicial: entonces avisamos enseguida'; },
+      alarmLine: function(p){ return 'Alerta desde ' + p; },
+      chartAria: function(p, d){ return 'Gráfico de evolución del precio, mejor precio actual ' + p + ', precio inicial del ' + d; },
+      countdownDays: function(n){ return 'en ' + n + ' días · luego cada dos semanas'; },
+      countdownTomorrow: 'mañana · luego cada dos semanas', countdownToday: 'toca hoy',
+      countdownDue: 'Revisión pendiente — pronto habrá datos nuevos',
+      alertRule1: function(p){ return 'El mejor precio baja a ' + p + ' o menos.'; },
+      notifText: function(p){ return 'Avisamos con una notificación del navegador en cuanto el mejor precio baje a ' + p + ' o menos, o aparezca un precio nuevo más barato.'; },
+      footer: function(stand, next){ return 'Rastreador de vuelos a Ecuador para Leon y Ana · Precios: búsqueda verificada del ' + stand + ', en total para 2 personas, ida y vuelta · Próxima revisión automática: ' + next; },
+      notifEnable: 'Activar notificaciones', notifEnabled: 'Notificaciones activas ✓',
+      notifBlocked: 'Notificaciones bloqueadas', notifUnsupportedBtn: 'No compatible',
+      statusDefault: 'Aún no activadas.', statusGranted: 'Activas — avisamos cuando haya alerta de precio.',
+      statusDenied: 'Bloqueadas — permítelas en los ajustes del navegador para esta página.',
+      statusUnsupported: 'Este navegador no admite notificaciones. En iPhone: añade la página a la pantalla de inicio y ábrela desde ahí.',
+      alarmTitle: 'Alerta de precio: vuelos a Ecuador',
+      alarmBodyUnder: function(p, r, t){ return 'Nuevo mejor precio: ' + p + ' para 2 personas (' + r + '), ¡por debajo del umbral de alerta de ' + t + '!'; },
+      alarmBodyCheaper: function(p, r){ return 'Nuevo mejor precio: ' + p + ' para 2 personas (' + r + '), más barato que la última vez.'; },
+      confirmTitle: 'Notificaciones activas',
+      confirmBody: function(p, t){ return 'Avisamos en cuanto el mejor precio baje a ' + t + ' o menos. Mejor precio actual: ' + p + '.'; }
+    }
+  };
+
+  /* ---------- Basis: Daten, Speicher, Helfer ---------- */
+  var DATA = FALLBACK_DATA;
+  var LS_LANG = 'ecuador-flugtracker-lang';
+  var LS_SEEN = 'ecuador-flugtracker-seen-best';
+  var LS_NOTIFIED = 'ecuador-flugtracker-notified';
+  function storeGet(key){
+    try { return window.localStorage.getItem(key); } catch(e){ return null; }
+  }
+  function storeSet(key, value){
+    try { window.localStorage.setItem(key, value); } catch(e){ /* z. B. privater Modus */ }
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function loc(v){
+    if(v == null) return '';
+    if(typeof v === 'string') return v;
+    return v[currentLang] || v.de || v.es || '';
+  }
+
+  /* ---------- Spanische Übersetzung der statischen Texte ---------- */
+  var ES_MAP = {
+    'Leon & Ana': 'Leon y Ana',
+    'Flugpreise im Blick': 'Precios de vuelos a la vista',
+    'Ecuador, so günstig': 'Ecuador, lo más barato',
+    'wie möglich.': 'posible.',
+    'Zwei Wochen Ecuador im Spätherbst/Winter 2027 — wir beobachten die Preise ab Frankfurt und Amsterdam und schlagen zu, wenn es sich richtig lohnt.':
+      'Dos semanas en Ecuador en otoño/invierno de 2027: observamos los precios desde Fráncfort y Ámsterdam y reservamos cuando realmente valga la pena.',
+    'Personen': 'personas',
+    'ca.': 'aprox.',
+    '2 Wochen': '2 semanas',
+    'Herbst/Winter': 'Otoño/invierno',
+    'Ziel:': 'Destino:',
+    'Guayaquil oder Quito': 'Guayaquil o Quito',
+    'Abflug:': 'Salida:',
+    'Frankfurt / Amsterdam': 'Fráncfort / Ámsterdam',
+    'Guayaquil / Quito': 'Guayaquil / Quito',
+    'Alle Flugoptionen': 'Todas las opciones de vuelo',
+    'Routen & Flughäfen im Vergleich': 'Comparación de rutas y aeropuertos',
+    'Ab Leverkusen lohnen sich Frankfurt und Amsterdam. Düsseldorf und Köln schauen wir nur an, wenn sie deutlich günstiger werden.':
+      'Desde Leverkusen merecen la pena Fráncfort y Ámsterdam. Düsseldorf y Colonia solo los miramos si salen mucho más baratos.',
+    'Preisverlauf': 'Evolución del precio',
+    'Datum': 'Fecha',
+    'Route (Bestpreis)': 'Ruta (mejor precio)',
+    'Preis für 2': 'Precio para 2',
+    'Aktueller Bestpreis': 'Mejor precio actual',
+    'Nächste Prüfung': 'Próxima revisión',
+    'Alarm-Schwelle': 'Umbral de alerta',
+    'Was schon buchbar ist': 'Qué ya se puede reservar',
+    'Ehrlich gesagt: Der Winter ist noch nicht komplett offen.':
+      'Siendo sinceros: el invierno aún no está abierto del todo.',
+    'Wann wir uns melden': 'Cuándo avisamos',
+    'Kein Spam — nur, wenn es sich wirklich lohnt.':
+      'Sin spam: solo cuando realmente valga la pena.',
+    'Mindestens 100 € günstiger': 'Al menos 100 € más barato',
+    'Deutlich bessere Route': 'Una ruta mucho mejor',
+    'Zum Beispiel nur 1 Stopp zum gleichen oder niedrigeren Preis.':
+      'Por ejemplo, solo 1 escala por el mismo precio o menos.',
+    'Winterdaten werden buchbar': 'Se abren las fechas de invierno',
+    'Ende Nov 2027 – Jan 2028 öffnet sich und wird sofort verglichen.':
+      'Finales de nov. de 2027 a ene. de 2028 se abre y lo comparamos enseguida.',
+    'Preisalarm-Benachrichtigungen': 'Notificaciones de alerta de precio',
+    'Benachrichtigungen aktivieren': 'Activar notificaciones',
+    'Ehrlich gesagt: Benachrichtigungen kommen nur, wenn diese Seite geöffnet ist oder als App auf dem Homescreen installiert wurde und du die Erlaubnis erteilt hast. Ohne geöffnete Seite kann sie im Hintergrund nichts senden.':
+      'Siendo sinceros: las notificaciones solo llegan si esta página está abierta o instalada como app en la pantalla de inicio y has dado permiso. Sin la página abierta no puede enviar nada en segundo plano.',
+    'Vor dem Buchen prüfen:': 'Antes de reservar, comprobar:',
+    'In den geprüften Tarifen war Aufgabegepäck nicht ausgewiesen. Ob Koffer inklusive sind oder extra kosten, klären wir vor jeder Buchung — sonst wird der „günstigste“ Flug schnell teurer als gedacht.':
+      'En las tarifas revisadas no se indicaba equipaje facturado. Antes de reservar aclararemos si las maletas están incluidas o cuestan extra; si no, el vuelo «más barato» sale rápido más caro de lo pensado.'
+  };
+
+  var currentLang = (storeGet(LS_LANG) === 'es') ? 'es' : 'de';
+  function ui(){ return UI[currentLang]; }
+
+  /* ---------- Formatierung / abgeleitete Werte ---------- */
+  function eur(v){ return Math.round(v).toLocaleString('de-DE') + ' €'; }
+  function eur2(v){ return v.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €'; }
+  function dstr(iso){ if(!iso) return ''; var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+  function dshort(iso){ if(!iso) return ''; var p = iso.split('-'); return p[2] + '.' + p[1] + '.'; }
+  function nights(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+  function personen(){ return DATA.personen || 2; }
+  function sortedOptions(){
+    return (DATA.optionen || []).slice().sort(function(a, b){ return a.preisGesamt - b.preisGesamt; });
+  }
+  function sortedPoints(){
+    var byDate = {};
+    (DATA.messpunkte || []).forEach(function(p){ byDate[p.datum] = p; }); /* gleiches Datum: letzter gewinnt */
+    return Object.keys(byDate).sort().map(function(d){ return byDate[d]; });
+  }
+  function baselinePoint(){ var pts = sortedPoints(); return pts[0] || null; }
+  function bestOption(){ return sortedOptions()[0] || null; }
+  function bestPrice(){
+    var vals = sortedOptions().map(function(o){ return o.preisGesamt; })
+      .concat(sortedPoints().map(function(p){ return p.preis; }));
+    return vals.length ? Math.min.apply(null, vals) : 0;
+  }
+  function bestRouteLabel(){
+    var o = bestOption();
+    if(o && o.preisGesamt === bestPrice()) return loc(o.von.stadt) + '–' + loc(o.nach.stadt);
+    var pts = sortedPoints().filter(function(p){ return p.preis === bestPrice(); });
+    return pts.length ? pts[pts.length - 1].route : '';
+  }
+  function googleFlightsUrl(o){
+    var q = 'Flights from ' + o.von.code + ' to ' + o.nach.code +
+            ' on ' + o.hinflug + ' through ' + o.rueckflug +
+            ' for ' + personen() + ' adults economy';
+    if(o.airline) q += ' ' + o.airline;
+    return 'https://www.google.com/travel/flights?q=' + encodeURIComponent(q) +
+           '&curr=EUR&hl=' + currentLang;
+  }
+  function stopsText(o){
+    if(!o.stopps) return ui().direct;
+    return ui().stops(o.stopps, loc(o.stoppOrt));
+  }
+
+  /* ---------- Flugoptionen rendern (sortiert, günstigste zuerst) ---------- */
+  function renderFlights(){
+    var opts = sortedOptions();
+    var best = opts.length ? opts[0].preisGesamt : 0;
+    var base = baselinePoint();
+    document.getElementById('flights').innerHTML = opts.map(function(o, i){
+      var isBest = o.preisGesamt === best;
+      var pp = eur2(o.preisGesamt / personen());
+      var diff = o.preisGesamt - best;
+      var delta = isBest
+        ? '<span class="delta good" style="align-self:flex-start">' +
+            esc(base && o.preisGesamt === base.preis ? ui().baselineDelta : ui().bestDelta) + '</span>'
+        : '<span class="delta" style="align-self:flex-start">' +
+            esc(diff <= 50 ? ui().onlyMore(eur(diff)) : ui().more(eur(diff))) + '</span>';
+      var badges = '';
+      if(isBest) badges += '<span class="badge best">' + esc(ui().bestBadge) + '</span>';
+      if(o.empfohlen) badges += '<span class="badge rec"' + (isBest ? ' style="left:auto;right:64px"' : '') + '>' + esc(ui().recBadge) + '</span>';
+      var verdict = o.bewertung
+        ? '<b>' + esc(loc(o.bewertung.titel)) + '</b> ' + esc(loc(o.bewertung.text))
+        : esc(isBest ? ui().verdictBest : (o.empfohlen ? ui().verdictRec : ui().verdictOther));
+      var gepaeck = (o.gepaeck && o.gepaeck !== 'nichtAusgewiesen') ? loc(o.gepaeck) : ui().gepaeckNicht;
+      return '<article class="card flight' + (isBest ? ' best' : '') + '">' + badges +
+        '<span class="rank">#' + (i + 1) + '</span>' +
+        '<div class="route"><span class="code">' + esc(o.von.code) + '</span><span class="arrow">→</span>' +
+        '<span class="code">' + esc(o.nach.code) + '</span>' +
+        '<span class="city">' + esc(loc(o.von.stadt)) + ' → ' + esc(loc(o.nach.stadt)) + '</span></div>' +
+        '<p class="dates">' + dshort(o.hinflug) + ' – ' + dstr(o.rueckflug) +
+          ' <span>· ' + nights(o.hinflug, o.rueckflug) + ' ' + esc(ui().nights) + '</span></p>' +
+        '<div class="price"><span class="amount">' + eur(o.preisGesamt) + '</span>' +
+        '<span class="per">' + esc(ui().totalFor(personen(), pp)) + '</span></div>' + delta +
+        '<ul class="facts">' +
+          '<li><span class="k">' + esc(ui().kAnbieter) + '</span><span>' + esc(o.anbieter || ui().anbieterUnbekannt) + '</span></li>' +
+          '<li><span class="k">' + esc(ui().kRoute) + '</span><span>' + esc(loc(o.von.stadt)) + ' (' + esc(o.von.code) + ') → ' + esc(loc(o.nach.stadt)) + ' (' + esc(o.nach.code) + ') ' + esc(ui().andBack) + '</span></li>' +
+          '<li><span class="k">' + esc(ui().kDaten) + '</span><span>' + dstr(o.hinflug) + ' – ' + dstr(o.rueckflug) + ' (' + nights(o.hinflug, o.rueckflug) + ' ' + esc(ui().nights) + ')</span></li>' +
+          '<li><span class="k">' + esc(ui().kStopps) + '</span><span>' + esc(stopsText(o)) + '</span></li>' +
+          '<li><span class="k">' + esc(ui().kReisezeit) + '</span><span>' + esc(loc(o.reisezeit) || ui().reisezeitUnbekannt) + '</span></li>' +
+          '<li><span class="k">' + esc(ui().kPreis) + '</span><span>' + esc(ui().priceFact(eur(o.preisGesamt), personen(), pp)) + '</span></li>' +
+          '<li><span class="k">' + esc(ui().kGepaeck) + '</span><span>' + esc(gepaeck) + '</span></li>' +
+        '</ul>' +
+        '<p class="src">' + ui().source(o.quelle || 'Google Flights', dstr(DATA.stand)) + '</p>' +
+        '<div class="gf"><a class="gf-btn" href="' + esc(googleFlightsUrl(o)) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(ui().gfBtn) + '</span>' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>' +
+        '<p class="gf-note">' + esc(ui().gfNote(dstr(DATA.stand))) + '</p></div>' +
+        '<div class="verdict"><p>' + verdict + '</p></div></article>';
+    }).join('');
+  }
+
+  /* ---------- Routenvergleich rendern ---------- */
+  function renderCompare(){
+    var opts = sortedOptions();
+    var best = opts.length ? opts[0].preisGesamt : 1;
+    var rows = opts.map(function(o){
+      var isBest = o.preisGesamt === best;
+      var width = Math.max(8, Math.round(best / o.preisGesamt * 1000) / 10);
+      var note = isBest
+        ? ui().compareNoteBest(o.stopps ? stopsText(o) : '', loc(o.reisezeit))
+        : (o.empfohlen ? ui().compareNoteRec(o.anbieter, stopsText(o)) : ui().compareNoteOther(stopsText(o)));
+      return '<div class="row"><div><div class="r-route"><span class="mono">' + esc(o.von.code) + ' → ' + esc(o.nach.code) + '</span> ' +
+        esc(loc(o.von.stadt)) + ' – ' + esc(loc(o.nach.stadt)) + '</div>' +
+        '<div class="bar"><i class="' + (o.empfohlen && !isBest ? 'terra' : '') + '" style="width:' + width + '%"></i></div></div>' +
+        '<div class="r-note">' + esc(note) + '</div>' +
+        '<div class="r-price">' + eur(o.preisGesamt) + '<small>' + esc(ui().comparePriceNote(eur2(o.preisGesamt / personen()))) + '</small></div></div>';
+    });
+    (DATA.vergleichExtra || []).forEach(function(x){
+      rows.push('<div class="row"><div><div class="r-route"><span class="mono">' + esc(x.route) + '</span> ' + esc(loc(x.titel)) + '</div>' +
+        '<div class="bar"><i class="grey" style="width:' + (x.balkenProzent || 70) + '%"></i></div></div>' +
+        '<div class="r-note">' + esc(loc(x.notiz)) + '</div>' +
+        '<div class="r-price">' + esc(x.preisText) + '<small>' + esc(loc(x.preisNotiz)) + '</small></div></div>');
+    });
+    document.getElementById('compare').innerHTML = rows.join('');
+  }
+
+  /* ---------- Buchungsfenster rendern ---------- */
+  function renderWindow(){
+    var b = DATA.buchbar;
+    if(!b) return;
+    function win(cls, item){
+      return '<div class="win"><span class="dot ' + cls + '"></span><div><b>' + esc(loc(item.titel)) +
+        '</b><span>' + esc(loc(item.text)) + '</span></div></div>';
+    }
+    document.getElementById('window').innerHTML =
+      (b.offen ? win('open', b.offen) : '') + (b.geschlossen ? win('closed', b.geschlossen) : '');
+  }
+
+  /* ---------- Preisverlauf: Chart skaliert sich selbst ----------
+     Wertebereich, Tick-Schritt und Beschriftungen werden aus den
+     Messpunkten + Alarm-Schwelle berechnet. Funktioniert mit
+     beliebig vielen Punkten und bei starken Preissprüngen. */
+  function renderChart(){
+    var pts = sortedPoints();
+    if(!pts.length){ document.getElementById('price-chart').innerHTML = ''; return; }
+    var alarm = DATA.alarmSchwelle;
+    var W = 560, H = 270, L = 78, R = 24, T = 36, B = 46;
+    var values = pts.map(function(p){ return p.preis; }).concat(alarm ? [alarm] : []);
+    var rawMin = Math.min.apply(null, values), rawMax = Math.max.apply(null, values);
+    var pad = Math.max(60, (rawMax - rawMin) * 0.18);
+    var steps = [10, 25, 50, 100, 200, 250, 500, 1000, 2000];
+    var step = steps[steps.length - 1];
+    for(var i = 0; i < steps.length; i++){
+      if((rawMax - rawMin + 2 * pad) / steps[i] <= 6){ step = steps[i]; break; }
+    }
+    var min = Math.floor((rawMin - pad) / step) * step;
+    var max = Math.ceil((rawMax + pad) / step) * step;
+    if(max - min < step * 3) max = min + step * 3;
+
+    var last = pts[pts.length - 1];
+    var showNext = DATA.naechstePruefung && DATA.naechstePruefung > last.datum;
+    var t0 = new Date(pts[0].datum + 'T00:00:00').getTime();
+    var t1 = new Date((showNext ? DATA.naechstePruefung : last.datum) + 'T00:00:00').getTime();
+    if(t1 <= t0) t1 = t0 + 14 * 86400000;
+    function x(iso){ return L + 26 + (new Date(iso + 'T00:00:00').getTime() - t0) / (t1 - t0) * (W - L - R - 52); }
+    function y(v){ return T + (max - v) / (max - min) * (H - T - B); }
+    function label(p){ return p.label === 'Baseline' ? ui().baseline : (p.label || ''); }
+    function anchor(px){ return px < L + 60 ? 'start' : (px > W - R - 60 ? 'end' : 'middle'); }
+
+    /* X-Beschriftungen ausdünnen, wenn viele Messpunkte */
+    var maxLabels = 6;
+    var labelIdx = {};
+    if(pts.length <= maxLabels){ pts.forEach(function(_, idx){ labelIdx[idx] = true; }); }
+    else {
+      for(var j = 0; j < maxLabels; j++) labelIdx[Math.round(j * (pts.length - 1) / (maxLabels - 1))] = true;
+    }
+    var minPrice = Math.min.apply(null, pts.map(function(p){ return p.preis; }));
+    var maxPrice = Math.max.apply(null, pts.map(function(p){ return p.preis; }));
+
+    var g = '';
+    for(var v = min; v <= max + 0.001; v += step){
+      g += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - R) + '" y2="' + y(v) + '" stroke="var(--line)"/>';
+      g += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="12">' + eur(v) + '</text>';
+    }
+    if(alarm){
+      g += '<line x1="' + L + '" y1="' + y(alarm) + '" x2="' + (W - R) + '" y2="' + y(alarm) + '" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+      g += '<text x="' + (W - R) + '" y="' + (y(alarm) - 8) + '" text-anchor="end" fill="var(--terra)" font-size="12" font-weight="700">' + esc(ui().alarmLine(eur(alarm))) + '</text>';
+    }
+    if(pts.length > 1){
+      g += '<polyline fill="none" stroke="var(--green2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' +
+        pts.map(function(p){ return x(p.datum) + ',' + y(p.preis); }).join(' ') + '"/>';
+    }
+    if(showNext){
+      g += '<line x1="' + x(last.datum) + '" y1="' + y(last.preis) + '" x2="' + x(DATA.naechstePruefung) + '" y2="' + y(last.preis) + '" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round" opacity=".65"/>';
+    }
+    pts.forEach(function(p, idx){
+      var px = x(p.datum), py = y(p.preis);
+      var isExtreme = p.preis === minPrice || p.preis === maxPrice;
+      g += '<circle cx="' + px + '" cy="' + py + '" r="' + (pts.length > 14 ? 5 : 8) + '" fill="var(--lime)" stroke="var(--green)" stroke-width="3"><title>' + dstr(p.datum) + ': ' + eur(p.preis) + (p.route ? ' (' + esc(p.route) + ')' : '') + '</title></circle>';
+      if(pts.length <= 8 || idx === 0 || idx === pts.length - 1 || isExtreme){
+        g += '<text x="' + px + '" y="' + (py - 16) + '" text-anchor="' + anchor(px) + '" fill="var(--ink)" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="700">' + eur(p.preis) + '</text>';
+      }
+      if(labelIdx[idx]){
+        g += '<text x="' + px + '" y="' + (H - 24) + '" text-anchor="' + anchor(px) + '" fill="var(--muted)" font-size="12.5" font-weight="600">' + dstr(p.datum) + (label(p) ? ' · ' + esc(label(p)) : '') + '</text>';
+      }
+    });
+    if(showNext){
+      var nx = x(DATA.naechstePruefung);
+      g += '<circle cx="' + nx + '" cy="' + y(last.preis) + '" r="8" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="3 4"/>';
+      g += '<text x="' + nx + '" y="' + (y(last.preis) - 16) + '" text-anchor="' + anchor(nx) + '" fill="var(--muted)" font-size="14" font-weight="700">?</text>';
+      g += '<text x="' + nx + '" y="' + (H - 24) + '" text-anchor="' + anchor(nx) + '" fill="var(--muted)" font-size="12.5" font-weight="600">' + dstr(DATA.naechstePruefung) + ' · ' + esc(ui().nextCheck) + '</text>';
+    }
+    document.getElementById('price-chart').innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(ui().chartAria(eur(bestPrice()), dstr(pts[0].datum))) + '">' + g + '</svg>';
+
+    var rows = pts.map(function(p){
+      return '<tr><td>' + dstr(p.datum) + (label(p) ? ' (' + esc(label(p)) + ')' : '') + '</td><td>' + esc(p.route || '') + '</td><td class="price-cell">' + eur(p.preis) + '</td></tr>';
+    }).join('');
+    if(DATA.naechstePruefung){
+      rows += '<tr class="next"><td>' + dstr(DATA.naechstePruefung) + '</td><td>' + esc(ui().nextCheck) + '</td><td class="price-cell">–</td></tr>';
+    }
+    document.getElementById('hist-rows').innerHTML = rows;
+  }
+
+  /* ---------- Kennzahlen + dynamische Texte ---------- */
+  function renderStatsAndTexts(){
+    var best = bestPrice(), base = baselinePoint();
+    document.getElementById('options-sub').textContent = ui().optionsSub(dstr(DATA.stand));
+    document.getElementById('hist-sub').textContent = ui().histSub(base ? dstr(base.datum) : dstr(DATA.stand));
+    document.getElementById('stat-best').textContent = eur(best);
+    document.getElementById('stat-best-note').textContent = ui().bestNote(eur2(best / personen()), bestRouteLabel());
+    document.getElementById('stat-next').textContent = dstr(DATA.naechstePruefung);
+    document.getElementById('stat-alarm').textContent = '≤ ' + eur(DATA.alarmSchwelle);
+    document.getElementById('stat-alarm-note').textContent =
+      ui().alarmNote(base ? eur(base.preis - DATA.alarmSchwelle) : eur(100));
+    document.getElementById('alert-rule-1').textContent = ui().alertRule1(eur(DATA.alarmSchwelle));
+    document.getElementById('notif-text').textContent = ui().notifText(eur(DATA.alarmSchwelle));
+    document.getElementById('page-footer').textContent = ui().footer(dstr(DATA.stand), dstr(DATA.naechstePruefung));
+    renderCountdown();
+  }
+  function renderCountdown(){
+    var el = document.getElementById('countdown');
+    if(!el || !DATA.naechstePruefung) return;
+    var target = new Date(DATA.naechstePruefung + 'T00:00:00');
+    var now = new Date();
+    var days = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    el.textContent = days > 1 ? ui().countdownDays(days)
+      : days === 1 ? ui().countdownTomorrow
+      : days === 0 ? ui().countdownToday : ui().countdownDue;
+  }
+  function renderAll(){
+    renderFlights(); renderCompare(); renderWindow(); renderChart(); renderStatsAndTexts(); updateNotifUI();
+  }
+
+  /* ---------- Benachrichtigungen ---------- */
+  var notifSupported = ('Notification' in window);
+  function alertState(){
+    var best = bestPrice();
+    var seen = parseFloat(storeGet(LS_SEEN));
+    return {
+      best: best,
+      under: best <= DATA.alarmSchwelle,
+      cheaper: !isNaN(seen) && best < seen,
+      key: (DATA.stand || '') + ':' + best
+    };
+  }
+  function sendNotification(title, body, tag){
+    if(!notifSupported || Notification.permission !== 'granted') return false;
+    try {
+      var iconLink = document.querySelector('link[rel="apple-touch-icon"]') || document.querySelector('link[rel="icon"]');
+      var n = new Notification(title, {
+        body: body, icon: iconLink ? iconLink.href : undefined,
+        badge: iconLink ? iconLink.href : undefined, tag: tag, lang: currentLang
+      });
+      n.onclick = function(){ window.focus(); n.close(); };
+      return true;
+    } catch(e){ return false; }
+  }
+  function checkPriceAlert(fromActivation){
+    var a = alertState();
+    if((a.under || a.cheaper) && storeGet(LS_NOTIFIED) !== a.key){
+      var body = a.under
+        ? ui().alarmBodyUnder(eur(a.best), bestRouteLabel(), eur(DATA.alarmSchwelle))
+        : ui().alarmBodyCheaper(eur(a.best), bestRouteLabel());
+      if(sendNotification(ui().alarmTitle, body, 'ecuador-preisalarm-' + a.key)){
+        storeSet(LS_NOTIFIED, a.key);
+        return true;
+      }
+      return false;
+    }
+    if(fromActivation){
+      sendNotification(ui().confirmTitle, ui().confirmBody(eur(a.best), eur(DATA.alarmSchwelle)), 'ecuador-benachrichtigungen-aktiv');
+    }
+    return false;
+  }
+  function updateNotifUI(){
+    var btn = document.getElementById('notif-btn');
+    var status = document.getElementById('notif-status');
+    if(!btn || !status) return;
+    if(!notifSupported){
+      btn.textContent = ui().notifUnsupportedBtn; btn.disabled = true;
+      status.textContent = ui().statusUnsupported; status.setAttribute('data-state', 'unsupported');
+    } else if(Notification.permission === 'granted'){
+      btn.textContent = ui().notifEnabled; btn.disabled = false;
+      status.textContent = ui().statusGranted; status.setAttribute('data-state', 'granted');
+    } else if(Notification.permission === 'denied'){
+      btn.textContent = ui().notifBlocked; btn.disabled = true;
+      status.textContent = ui().statusDenied; status.setAttribute('data-state', 'denied');
+    } else {
+      btn.textContent = ui().notifEnable; btn.disabled = false;
+      status.textContent = ui().statusDefault; status.setAttribute('data-state', 'default');
+    }
+  }
+  document.getElementById('notif-btn').addEventListener('click', function(){
+    if(!notifSupported) return;
+    if(Notification.permission === 'granted'){ checkPriceAlert(true); updateNotifUI(); return; }
+    if(Notification.permission === 'denied'){ updateNotifUI(); return; }
+    function done(){ updateNotifUI(); if(Notification.permission === 'granted') checkPriceAlert(true); }
+    try {
+      var p = Notification.requestPermission(done);
+      if(p && typeof p.then === 'function') p.then(done);
+    } catch(e){ done(); }
+  });
+
+  /* ---------- Sprache (statische Texte) ---------- */
+  var textNodes = [];
+  (function collectTextNodes(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if(!parent) return NodeFilter.FILTER_REJECT;
+        if(parent.closest('script, style, #price-chart, #hist-rows, #countdown, #notif-status, .lang-switch, #flights, #compare, #window, [data-dyn]')){
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while((node = walker.nextNode())) textNodes.push({ node: node, original: node.nodeValue });
+  })();
+
+  function applyLang(lang){
+    currentLang = (lang === 'es') ? 'es' : 'de';
+    document.documentElement.lang = currentLang;
+    document.title = ui().title;
+    textNodes.forEach(function(item){
+      if(currentLang === 'es'){
+        var m = item.original.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        var translated = ES_MAP[m[2]];
+        item.node.nodeValue = translated ? (m[1] + translated + m[3]) : item.original;
+      } else {
+        item.node.nodeValue = item.original;
+      }
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
+    });
+    document.getElementById('lang-switch').setAttribute('aria-label', ui().langLabel);
+    var logo = document.querySelector('.logo');
+    if(logo) logo.setAttribute('aria-label', ui().logoLabel);
+    var table = document.querySelector('.hist-table');
+    if(table) table.setAttribute('aria-label', ui().tableLabel);
+    storeSet(LS_LANG, currentLang);
+    renderAll();
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang')); });
+  });
+
+  /* ---------- Daten laden: preise.json, sonst Fallback ---------- */
+  function validData(d){
+    return d && Array.isArray(d.optionen) && d.optionen.length &&
+           Array.isArray(d.messpunkte) && d.messpunkte.length &&
+           typeof d.alarmSchwelle === 'number';
+  }
+  function useData(d){
+    DATA = d;
+    renderAll();
+    if(notifSupported && Notification.permission === 'granted') checkPriceAlert(false);
+    var seen = parseFloat(storeGet(LS_SEEN));
+    if(isNaN(seen) || bestPrice() < seen) storeSet(LS_SEEN, String(bestPrice()));
+  }
+  applyLang(currentLang); /* sofort mit Fallback rendern, nie leer */
+  (function loadPrices(){
+    var bust = '?v=' + Date.now();
+    /* preise.json neben der Seite (GitHub Pages); data:application/json;base64,ewogICJzdGFuZCI6ICIyMDI2LTEyLTE1IiwKICAibmFlY2hzdGVQcnVlZnVuZyI6ICIyMDI2LTEyLTI5IiwKICAiYWxhcm1TY2h3ZWxsZSI6IDE4NDcsCiAgInBlcnNvbmVuIjogMiwKICAibWVzc3B1bmt0ZSI6IFsKICAgIHsKICAgICAgImRhdHVtIjogIjIwMjYtMTItMTUiLAogICAgICAicHJlaXMiOiAxOTQ3LAogICAgICAicm91dGUiOiAiRlJBIOKGkiBVSU8iLAogICAgICAibGFiZWwiOiAiQmFzZWxpbmUiCiAgICB9CiAgXSwKICAib3B0aW9uZW4iOiBbCiAgICB7CiAgICAgICJpZCI6ICJmcmEtdWlvIiwKICAgICAgImVtcGZvaGxlbiI6IGZhbHNlLAogICAgICAiYW5iaWV0ZXIiOiBudWxsLAogICAgICAiYWlybGluZSI6IG51bGwsCiAgICAgICJ2b24iOiB7CiAgICAgICAgImNvZGUiOiAiRlJBIiwKICAgICAgICAic3RhZHQiOiB7CiAgICAgICAgICAiZGUiOiAiRnJhbmtmdXJ0IiwKICAgICAgICAgICJlcyI6ICJGcsOhbmNmb3J0IgogICAgICAgIH0KICAgICAgfSwKICAgICAgIm5hY2giOiB7CiAgICAgICAgImNvZGUiOiAiVUlPIiwKICAgICAgICAic3RhZHQiOiB7CiAgICAgICAgICAiZGUiOiAiUXVpdG8iLAogICAgICAgICAgImVzIjogIlF1aXRvIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImhpbmZsdWciOiAiMjAyNy0xMC0xOSIsCiAgICAgICJydWVja2ZsdWciOiAiMjAyNy0xMS0wMiIsCiAgICAgICJzdG9wcHMiOiAyLAogICAgICAic3RvcHBPcnQiOiBudWxsLAogICAgICAicmVpc2V6ZWl0IjogewogICAgICAgICJkZSI6ICLDvGJlciAyMiBTdHVuZGVuIiwKICAgICAgICAiZXMiOiAibcOhcyBkZSAyMiBob3JhcyIKICAgICAgfSwKICAgICAgInByZWlzR2VzYW10IjogMTk0NywKICAgICAgImdlcGFlY2siOiAibmljaHRBdXNnZXdpZXNlbiIsCiAgICAgICJxdWVsbGUiOiAiR29vZ2xlIEZsaWdodHMiLAogICAgICAiYmV3ZXJ0dW5nIjogewogICAgICAgICJ0aXRlbCI6IHsKICAgICAgICAgICJkZSI6ICJEZXIgUHJlaXMtQ2hhbXBpb24iLAogICAgICAgICAgImVzIjogIkVsIGNhbXBlw7NuIGVuIHByZWNpbyIKICAgICAgICB9LAogICAgICAgICJ0ZXh0IjogewogICAgICAgICAgImRlIjogIuKAlCBhYmVyIGRpZSBBbnJlaXNlIGlzdCBsYW5nIHVuZCBtaXQgendlaSBVbXN0aWVnZW4gYW5zdHJlbmdlbmQuIEd1dCBhbHMgTWHDn3N0YWIsIG5pY2h0IHVuYmVkaW5ndCBhbHMgQnVjaHVuZy4iLAogICAgICAgICAgImVzIjogIuKAlCBwZXJvIGVsIHZpYWplIGVzIGxhcmdvIHkgY29uIGRvcyBlc2NhbGFzIHNlIGhhY2UgcGVzYWRvLiBCdWVubyBjb21vIHJlZmVyZW5jaWEsIG5vIG5lY2VzYXJpYW1lbnRlIHBhcmEgcmVzZXJ2YXIuIgogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImlkIjogImFtcy1neWUiLAogICAgICAiZW1wZm9obGVuIjogdHJ1ZSwKICAgICAgImFuYmlldGVyIjogIkFpciBFdXJvcGEiLAogICAgICAiYWlybGluZSI6ICJBaXIgRXVyb3BhIiwKICAgICAgInZvbiI6IHsKICAgICAgICAiY29kZSI6ICJBTVMiLAogICAgICAgICJzdGFkdCI6IHsKICAgICAgICAgICJkZSI6ICJBbXN0ZXJkYW0iLAogICAgICAgICAgImVzIjogIsOBbXN0ZXJkYW0iCiAgICAgICAgfQogICAgICB9LAogICAgICAibmFjaCI6IHsKICAgICAgICAiY29kZSI6ICJHWUUiLAogICAgICAgICJzdGFkdCI6IHsKICAgICAgICAgICJkZSI6ICJHdWF5YXF1aWwiLAogICAgICAgICAgImVzIjogIkd1YXlhcXVpbCIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJoaW5mbHVnIjogIjIwMjctMTAtMjQiLAogICAgICAicnVlY2tmbHVnIjogIjIwMjctMTEtMDciLAogICAgICAic3RvcHBzIjogMSwKICAgICAgInN0b3BwT3J0IjogewogICAgICAgICJkZSI6ICJNYWRyaWQiLAogICAgICAgICJlcyI6ICJNYWRyaWQiCiAgICAgIH0sCiAgICAgICJyZWlzZXplaXQiOiBudWxsLAogICAgICAicHJlaXNHZXNhbXQiOiAxOTc2LAogICAgICAiZ2VwYWVjayI6ICJuaWNodEF1c2dld2llc2VuIiwKICAgICAgInF1ZWxsZSI6ICJHb29nbGUgRmxpZ2h0cyIsCiAgICAgICJiZXdlcnR1bmciOiB7CiAgICAgICAgInRpdGVsIjogewogICAgICAgICAgImRlIjogIlVuc2VyIEZhdm9yaXQ6IiwKICAgICAgICAgICJlcyI6ICJOdWVzdHJvIGZhdm9yaXRvOiIKICAgICAgICB9LAogICAgICAgICJ0ZXh0IjogewogICAgICAgICAgImRlIjogIkbDvHIgMjkg4oKsIG1laHIgZ2lidCBlcyBudXIgZWluZW4gU3RvcHAgc3RhdHQgendlaSDigJQgZGV1dGxpY2ggZW50c3Bhbm50ZXIgYW56dWtvbW1lbi4iLAogICAgICAgICAgImVzIjogIlBvciAyOSDigqwgbcOhcyBoYXkgc29sbyB1bmEgZXNjYWxhIGVuIHZleiBkZSBkb3M6IHNlIGxsZWdhIG11Y2hvIG3DoXMgcmVsYWphZG8uIgogICAgICAgIH0KICAgICAgfQogICAgfQogIF0sCiAgInZlcmdsZWljaEV4dHJhIjogWwogICAgewogICAgICAicm91dGUiOiAiRFVTIC8gQ0dOIiwKICAgICAgInRpdGVsIjogewogICAgICAgICJkZSI6ICJEw7xzc2VsZG9yZiAvIEvDtmxuIiwKICAgICAgICAiZXMiOiAiRMO8c3NlbGRvcmYgLyBDb2xvbmlhIgogICAgICB9LAogICAgICAibm90aXoiOiB7CiAgICAgICAgImRlIjogIkluIFN0aWNocHJvYmVuIDQwMOKAkzcwMCDigqwgdGV1cmVyIGFscyBGUkEvQU1TIOKAlCBha3R1ZWxsIGtlaW5lIE9wdGlvbi4iLAogICAgICAgICJlcyI6ICJFbiBsYXMgbXVlc3RyYXMsIDQwMOKAkzcwMCDigqwgbcOhcyBjYXJvIHF1ZSBGUkEvQU1TOiBwb3IgYWhvcmEgbm8gZXMgb3BjacOzbi4iCiAgICAgIH0sCiAgICAgICJwcmVpc1RleHQiOiAiKzQwMOKAkzcwMCDigqwiLAogICAgICAicHJlaXNOb3RpeiI6IHsKICAgICAgICAiZGUiOiAiZ2VnZW7DvGJlciBGUkEvQU1TIiwKICAgICAgICAiZXMiOiAiZnJlbnRlIGEgRlJBL0FNUyIKICAgICAgfSwKICAgICAgImJhbGtlblByb3plbnQiOiA3MgogICAgfQogIF0sCiAgImJ1Y2hiYXIiOiB7CiAgICAib2ZmZW4iOiB7CiAgICAgICJ0aXRlbCI6IHsKICAgICAgICAiZGUiOiAiT2t0b2JlciBiaXMgMDkuMTEuMjAyNyDigJQgYnVjaGJhciAmIHZlcmdsaWNoZW4iLAogICAgICAgICJlcyI6ICJPY3R1YnJlIGhhc3RhIGVsIDA5LjExLjIwMjcg4oCUIHJlc2VydmFibGUgeSBjb21wYXJhZG8iCiAgICAgIH0sCiAgICAgICJ0ZXh0IjogewogICAgICAgICJkZSI6ICJCZWlkZSBUb3AtT3B0aW9uZW4gb2JlbiBsaWVnZW4gaW4gZGllc2VtIEZlbnN0ZXIuIiwKICAgICAgICAiZXMiOiAiTGFzIGRvcyBtZWpvcmVzIG9wY2lvbmVzIGRlIGFycmliYSBlc3TDoW4gZW4gZXN0ZSBwZXJpb2RvLiIKICAgICAgfQogICAgfSwKICAgICJnZXNjaGxvc3NlbiI6IHsKICAgICAgInRpdGVsIjogewogICAgICAgICJkZSI6ICJFbmRlIE5vdmVtYmVyIDIwMjcgYmlzIEphbnVhciAyMDI4IOKAlCBub2NoIG5pY2h0IGJ1Y2hiYXIiLAogICAgICAgICJlcyI6ICJGaW5hbGVzIGRlIG5vdmllbWJyZSBkZSAyMDI3IGEgZW5lcm8gZGUgMjAyOCDigJQgYcO6biBubyByZXNlcnZhYmxlIgogICAgICB9LAogICAgICAidGV4dCI6IHsKICAgICAgICAiZGUiOiAiV2VpdGVyIGFscyBiaXMgMDkuMTEuMjAyNyB3YXIgYmVpIGRlciBTdWNoZSBub2NoIG5pY2h0cyBmcmVpZ2VzY2hhbHRldC4gU29iYWxkIGRpZSBXaW50ZXJkYXRlbiDDtmZmbmVuLCB2ZXJnbGVpY2hlbiB3aXIgc2llIG1pdCDigJQgZGFzIGthbm4gZ8O8bnN0aWdlciB3ZXJkZW4uIiwKICAgICAgICAiZXMiOiAiRW4gbGEgYsO6c3F1ZWRhIGHDum4gbm8gaGFiw61hIG5hZGEgZGlzcG9uaWJsZSBtw6FzIGFsbMOhIGRlbCAwOS4xMS4yMDI3LiBFbiBjdWFudG8gc2UgYWJyYW4gbGFzIGZlY2hhcyBkZSBpbnZpZXJubywgbGFzIGNvbXBhcmFyZW1vczogcHVlZGUgc2FsaXIgbcOhcyBiYXJhdG8uIgogICAgICB9CiAgICB9CiAgfQp9Cg==
+       als zweiter Versuch für die Vorschau-Umgebung. */
+    fetch('preise.json' + bust, { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function(){
+        return fetch('data:application/json;base64,ewogICJzdGFuZCI6ICIyMDI2LTEyLTE1IiwKICAibmFlY2hzdGVQcnVlZnVuZyI6ICIyMDI2LTEyLTI5IiwKICAiYWxhcm1TY2h3ZWxsZSI6IDE4NDcsCiAgInBlcnNvbmVuIjogMiwKICAibWVzc3B1bmt0ZSI6IFsKICAgIHsKICAgICAgImRhdHVtIjogIjIwMjYtMTItMTUiLAogICAgICAicHJlaXMiOiAxOTQ3LAogICAgICAicm91dGUiOiAiRlJBIOKGkiBVSU8iLAogICAgICAibGFiZWwiOiAiQmFzZWxpbmUiCiAgICB9CiAgXSwKICAib3B0aW9uZW4iOiBbCiAgICB7CiAgICAgICJpZCI6ICJmcmEtdWlvIiwKICAgICAgImVtcGZvaGxlbiI6IGZhbHNlLAogICAgICAiYW5iaWV0ZXIiOiBudWxsLAogICAgICAiYWlybGluZSI6IG51bGwsCiAgICAgICJ2b24iOiB7CiAgICAgICAgImNvZGUiOiAiRlJBIiwKICAgICAgICAic3RhZHQiOiB7CiAgICAgICAgICAiZGUiOiAiRnJhbmtmdXJ0IiwKICAgICAgICAgICJlcyI6ICJGcsOhbmNmb3J0IgogICAgICAgIH0KICAgICAgfSwKICAgICAgIm5hY2giOiB7CiAgICAgICAgImNvZGUiOiAiVUlPIiwKICAgICAgICAic3RhZHQiOiB7CiAgICAgICAgICAiZGUiOiAiUXVpdG8iLAogICAgICAgICAgImVzIjogIlF1aXRvIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImhpbmZsdWciOiAiMjAyNy0xMC0xOSIsCiAgICAgICJydWVja2ZsdWciOiAiMjAyNy0xMS0wMiIsCiAgICAgICJzdG9wcHMiOiAyLAogICAgICAic3RvcHBPcnQiOiBudWxsLAogICAgICAicmVpc2V6ZWl0IjogewogICAgICAgICJkZSI6ICLDvGJlciAyMiBTdHVuZGVuIiwKICAgICAgICAiZXMiOiAibcOhcyBkZSAyMiBob3JhcyIKICAgICAgfSwKICAgICAgInByZWlzR2VzYW10IjogMTk0NywKICAgICAgImdlcGFlY2siOiAibmljaHRBdXNnZXdpZXNlbiIsCiAgICAgICJxdWVsbGUiOiAiR29vZ2xlIEZsaWdodHMiLAogICAgICAiYmV3ZXJ0dW5nIjogewogICAgICAgICJ0aXRlbCI6IHsKICAgICAgICAgICJkZSI6ICJEZXIgUHJlaXMtQ2hhbXBpb24iLAogICAgICAgICAgImVzIjogIkVsIGNhbXBlw7NuIGVuIHByZWNpbyIKICAgICAgICB9LAogICAgICAgICJ0ZXh0IjogewogICAgICAgICAgImRlIjogIuKAlCBhYmVyIGRpZSBBbnJlaXNlIGlzdCBsYW5nIHVuZCBtaXQgendlaSBVbXN0aWVnZW4gYW5zdHJlbmdlbmQuIEd1dCBhbHMgTWHDn3N0YWIsIG5pY2h0IHVuYmVkaW5ndCBhbHMgQnVjaHVuZy4iLAogICAgICAgICAgImVzIjogIuKAlCBwZXJvIGVsIHZpYWplIGVzIGxhcmdvIHkgY29uIGRvcyBlc2NhbGFzIHNlIGhhY2UgcGVzYWRvLiBCdWVubyBjb21vIHJlZmVyZW5jaWEsIG5vIG5lY2VzYXJpYW1lbnRlIHBhcmEgcmVzZXJ2YXIuIgogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImlkIjogImFtcy1neWUiLAogICAgICAiZW1wZm9obGVuIjogdHJ1ZSwKICAgICAgImFuYmlldGVyIjogIkFpciBFdXJvcGEiLAogICAgICAiYWlybGluZSI6ICJBaXIgRXVyb3BhIiwKICAgICAgInZvbiI6IHsKICAgICAgICAiY29kZSI6ICJBTVMiLAogICAgICAgICJzdGFkdCI6IHsKICAgICAgICAgICJkZSI6ICJBbXN0ZXJkYW0iLAogICAgICAgICAgImVzIjogIsOBbXN0ZXJkYW0iCiAgICAgICAgfQogICAgICB9LAogICAgICAibmFjaCI6IHsKICAgICAgICAiY29kZSI6ICJHWUUiLAogICAgICAgICJzdGFkdCI6IHsKICAgICAgICAgICJkZSI6ICJHdWF5YXF1aWwiLAogICAgICAgICAgImVzIjogIkd1YXlhcXVpbCIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJoaW5mbHVnIjogIjIwMjctMTAtMjQiLAogICAgICAicnVlY2tmbHVnIjogIjIwMjctMTEtMDciLAogICAgICAic3RvcHBzIjogMSwKICAgICAgInN0b3BwT3J0IjogewogICAgICAgICJkZSI6ICJNYWRyaWQiLAogICAgICAgICJlcyI6ICJNYWRyaWQiCiAgICAgIH0sCiAgICAgICJyZWlzZXplaXQiOiBudWxsLAogICAgICAicHJlaXNHZXNhbXQiOiAxOTc2LAogICAgICAiZ2VwYWVjayI6ICJuaWNodEF1c2dld2llc2VuIiwKICAgICAgInF1ZWxsZSI6ICJHb29nbGUgRmxpZ2h0cyIsCiAgICAgICJiZXdlcnR1bmciOiB7CiAgICAgICAgInRpdGVsIjogewogICAgICAgICAgImRlIjogIlVuc2VyIEZhdm9yaXQ6IiwKICAgICAgICAgICJlcyI6ICJOdWVzdHJvIGZhdm9yaXRvOiIKICAgICAgICB9LAogICAgICAgICJ0ZXh0IjogewogICAgICAgICAgImRlIjogIkbDvHIgMjkg4oKsIG1laHIgZ2lidCBlcyBudXIgZWluZW4gU3RvcHAgc3RhdHQgendlaSDigJQgZGV1dGxpY2ggZW50c3Bhbm50ZXIgYW56dWtvbW1lbi4iLAogICAgICAgICAgImVzIjogIlBvciAyOSDigqwgbcOhcyBoYXkgc29sbyB1bmEgZXNjYWxhIGVuIHZleiBkZSBkb3M6IHNlIGxsZWdhIG11Y2hvIG3DoXMgcmVsYWphZG8uIgogICAgICAgIH0KICAgICAgfQogICAgfQogIF0sCiAgInZlcmdsZWljaEV4dHJhIjogWwogICAgewogICAgICAicm91dGUiOiAiRFVTIC8gQ0dOIiwKICAgICAgInRpdGVsIjogewogICAgICAgICJkZSI6ICJEw7xzc2VsZG9yZiAvIEvDtmxuIiwKICAgICAgICAiZXMiOiAiRMO8c3NlbGRvcmYgLyBDb2xvbmlhIgogICAgICB9LAogICAgICAibm90aXoiOiB7CiAgICAgICAgImRlIjogIkluIFN0aWNocHJvYmVuIDQwMOKAkzcwMCDigqwgdGV1cmVyIGFscyBGUkEvQU1TIOKAlCBha3R1ZWxsIGtlaW5lIE9wdGlvbi4iLAogICAgICAgICJlcyI6ICJFbiBsYXMgbXVlc3RyYXMsIDQwMOKAkzcwMCDigqwgbcOhcyBjYXJvIHF1ZSBGUkEvQU1TOiBwb3IgYWhvcmEgbm8gZXMgb3BjacOzbi4iCiAgICAgIH0sCiAgICAgICJwcmVpc1RleHQiOiAiKzQwMOKAkzcwMCDigqwiLAogICAgICAicHJlaXNOb3RpeiI6IHsKICAgICAgICAiZGUiOiAiZ2VnZW7DvGJlciBGUkEvQU1TIiwKICAgICAgICAiZXMiOiAiZnJlbnRlIGEgRlJBL0FNUyIKICAgICAgfSwKICAgICAgImJhbGtlblByb3plbnQiOiA3MgogICAgfQogIF0sCiAgImJ1Y2hiYXIiOiB7CiAgICAib2ZmZW4iOiB7CiAgICAgICJ0aXRlbCI6IHsKICAgICAgICAiZGUiOiAiT2t0b2JlciBiaXMgMDkuMTEuMjAyNyDigJQgYnVjaGJhciAmIHZlcmdsaWNoZW4iLAogICAgICAgICJlcyI6ICJPY3R1YnJlIGhhc3RhIGVsIDA5LjExLjIwMjcg4oCUIHJlc2VydmFibGUgeSBjb21wYXJhZG8iCiAgICAgIH0sCiAgICAgICJ0ZXh0IjogewogICAgICAgICJkZSI6ICJCZWlkZSBUb3AtT3B0aW9uZW4gb2JlbiBsaWVnZW4gaW4gZGllc2VtIEZlbnN0ZXIuIiwKICAgICAgICAiZXMiOiAiTGFzIGRvcyBtZWpvcmVzIG9wY2lvbmVzIGRlIGFycmliYSBlc3TDoW4gZW4gZXN0ZSBwZXJpb2RvLiIKICAgICAgfQogICAgfSwKICAgICJnZXNjaGxvc3NlbiI6IHsKICAgICAgInRpdGVsIjogewogICAgICAgICJkZSI6ICJFbmRlIE5vdmVtYmVyIDIwMjcgYmlzIEphbnVhciAyMDI4IOKAlCBub2NoIG5pY2h0IGJ1Y2hiYXIiLAogICAgICAgICJlcyI6ICJGaW5hbGVzIGRlIG5vdmllbWJyZSBkZSAyMDI3IGEgZW5lcm8gZGUgMjAyOCDigJQgYcO6biBubyByZXNlcnZhYmxlIgogICAgICB9LAogICAgICAidGV4dCI6IHsKICAgICAgICAiZGUiOiAiV2VpdGVyIGFscyBiaXMgMDkuMTEuMjAyNyB3YXIgYmVpIGRlciBTdWNoZSBub2NoIG5pY2h0cyBmcmVpZ2VzY2hhbHRldC4gU29iYWxkIGRpZSBXaW50ZXJkYXRlbiDDtmZmbmVuLCB2ZXJnbGVpY2hlbiB3aXIgc2llIG1pdCDigJQgZGFzIGthbm4gZ8O8bnN0aWdlciB3ZXJkZW4uIiwKICAgICAgICAiZXMiOiAiRW4gbGEgYsO6c3F1ZWRhIGHDum4gbm8gaGFiw61hIG5hZGEgZGlzcG9uaWJsZSBtw6FzIGFsbMOhIGRlbCAwOS4xMS4yMDI3LiBFbiBjdWFudG8gc2UgYWJyYW4gbGFzIGZlY2hhcyBkZSBpbnZpZXJubywgbGFzIGNvbXBhcmFyZW1vczogcHVlZGUgc2FsaXIgbcOhcyBiYXJhdG8uIgogICAgICB9CiAgICB9CiAgfQp9Cg==' + bust, { cache: 'no-store' })
+          .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+      })
+      .then(function(d){ if(validData(d)) useData(d); })
+      .catch(function(){ /* Fallback bleibt aktiv */ });
+  })();
+</script>
+</body>
+</html>

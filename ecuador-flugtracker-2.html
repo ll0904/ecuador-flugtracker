@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ecuador-Flugtracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+</style>
+<style>
+  :root{
+    --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe2; --ink:#14211a; --muted:#5a6d61;
+    --line:#cfdacf; --green:#14532d; --green2:#1d6b3c; --lime:#c8e64a; --terra:#c75b32;
+    --amber:#b7791f; --amber-bg:#fdf3d7; --good:#177245; --good-bg:#e2f2e4;
+    --hero:#0e2a1c; --hero-ink:#f2f7ee; --hero-muted:#a9c2ae;
+    --shadow:0 10px 30px rgba(20,50,35,.10);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c130f; --surface:#16211a; --surface2:#1c2a20; --ink:#eaf2ea; --muted:#9db3a4;
+      --line:#2a3d2f; --green:#7fc98f; --green2:#5fb873; --lime:#c8e64a; --terra:#e07a4e;
+      --amber:#e8b34b; --amber-bg:#2e2712; --good:#6fce93; --good-bg:#17301f;
+      --hero:#0a1f14; --hero-ink:#f2f7ee; --hero-muted:#9db8a2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--hero);color:var(--hero-ink);margin:0 -16px;padding:28px 20px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+  @media(min-width:760px){.hero{margin:16px 0 0;border-radius:28px;padding:40px 40px 34px}}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:44px solid rgba(200,230,74,.14)}
+  .hero .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .hero h1{margin:6px 0 4px;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+  .hero p.lead{margin:0;color:var(--hero-muted);max-width:34rem;font-size:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .chip{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+  .chip b{color:var(--lime)}
+  .route-arc{margin-top:22px;position:relative;z-index:1}
+  .route-arc svg{width:100%;height:auto;display:block}
+  .arc-labels{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.95rem;margin-top:2px}
+  .arc-labels small{display:block;font-family:"Archivo",sans-serif;font-weight:500;color:var(--hero-muted);font-size:.78rem}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:34px}
+  h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+
+  /* ---------- Price toggle ---------- */
+  .toggle{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.toggle button[aria-pressed="true"]{background:var(--lime);color:#14211a}}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .toolbar .stand{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Flight cards ---------- */
+  .flights{display:grid;gap:22px;max-width:820px}
+  .flight .rank{position:absolute;top:18px;right:20px;font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--muted);font-size:.9rem}
+  .src{margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .src b{color:var(--ink)}
+  .hist-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.93rem}
+  .hist-table th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .hist-table td{padding:9px 6px;border-bottom:1px dashed var(--line)}
+  .hist-table td.price-cell{font-family:"IBM Plex Mono",monospace;font-weight:700;text-align:right;white-space:nowrap}
+  .hist-table th:last-child{text-align:right}
+  .hist-table tr.next td{color:var(--muted)}
+  .flight{position:relative;display:flex;flex-direction:column}
+  .flight.best{outline:2px solid var(--lime);outline-offset:-2px}
+  .badge{position:absolute;top:-12px;left:18px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .badge.best{background:var(--lime);color:#1c2b10}
+  .badge.rec{background:var(--terra);color:#fff}
+  .flight .route{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .flight .code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.7rem;letter-spacing:-.02em}
+  .flight .arrow{color:var(--terra);font-weight:900;font-size:1.3rem}
+  .flight .city{color:var(--muted);font-weight:600}
+  .flight .dates{margin-top:2px;font-weight:600}
+  .flight .dates span{color:var(--muted);font-weight:500}
+  .price{margin:16px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price .amount{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,8vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+  .price .per{color:var(--muted);font-weight:600}
+  .delta{font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+  .delta.good{background:var(--good-bg);color:var(--good)}
+  .facts{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:.95rem}
+  .facts li{display:flex;gap:10px}
+  .facts .k{color:var(--muted);min-width:7.2rem;font-weight:600}
+  .verdict{margin-top:auto;padding-top:16px;font-size:.95rem}
+  .verdict p{margin:0;background:var(--surface2);border-radius:14px;padding:12px 14px}
+
+  /* ---------- Compare ---------- */
+  .compare{display:grid;gap:12px}
+  .row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px}
+  @media(min-width:700px){.row{grid-template-columns:1.4fr 1fr auto;align-items:center;gap:18px}}
+  .row .r-route{font-weight:800;font-size:1.05rem}
+  .row .r-route .mono{color:var(--green)}
+  .row .r-note{color:var(--muted);font-size:.92rem}
+  .row .r-price{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;white-space:nowrap}
+  .row .r-price small{display:block;font-family:"Archivo",sans-serif;font-weight:600;color:var(--muted);font-size:.78rem;text-align:right}
+  @media(max-width:699px){.row .r-price small{text-align:left}}
+  .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--green2)}
+  .bar i.terra{background:var(--terra)}
+  .bar i.grey{background:var(--muted);opacity:.55}
+
+  /* ---------- History ---------- */
+  .history-grid{display:grid;gap:16px}
+  @media(min-width:820px){.history-grid{grid-template-columns:1.6fr 1fr}}
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .stat-list{display:grid;gap:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat .s-label{color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .stat .s-value{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:700;margin-top:2px}
+  .stat .s-note{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Window / alerts ---------- */
+  .grid2{display:grid;gap:16px}
+  @media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+  .window{display:grid;gap:10px;margin-top:6px}
+  .win{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:12px 14px}
+  .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+  .dot.open{background:var(--good)}
+  .dot.closed{background:var(--amber)}
+  .win b{display:block}
+  .win span{color:var(--muted);font-size:.92rem}
+  .alert-rules{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+  .alert-rules li{display:flex;gap:12px;align-items:flex-start}
+  .alert-rules .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  @media (prefers-color-scheme:dark){.alert-rules .n{background:var(--lime);color:#14211a}}
+  .alert-rules p{margin:2px 0 0}
+  .alert-rules .hint{color:var(--muted);font-size:.9rem}
+  .note{background:var(--amber-bg);border:1px solid var(--amber);border-radius:16px;padding:14px 18px;font-size:.95rem;margin-top:16px}
+  .note b{color:var(--amber)}
+  footer{margin-top:40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="kicker">Leon &amp; Ana · Flugtracker</div>
+    <h1>Ecuador, so günstig<br>wie möglich.</h1>
+    <p class="lead">Zwei Wochen Ecuador im Spätherbst/Winter 2027 — wir beobachten die Preise ab Frankfurt und Amsterdam und schlagen zu, wenn es sich richtig lohnt.</p>
+    <div class="chips">
+      <span class="chip"><b>2</b> Personen</span>
+      <span class="chip">ca. <b>2 Wochen</b></span>
+      <span class="chip">Herbst/Winter <b>2027</b></span>
+      <span class="chip">Ziel: <b>Guayaquil oder Quito</b></span>
+      <span class="chip">Abflug: <b>Frankfurt / Amsterdam</b></span>
+    </div>
+    <div class="route-arc" aria-hidden="true">
+      <svg viewBox="0 0 640 90" fill="none">
+        <path d="M20 78 Q 320 -30 620 78" stroke="#c8e64a" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <circle cx="20" cy="78" r="6" fill="#c8e64a"/>
+        <circle cx="620" cy="78" r="6" fill="#e07a4e"/>
+        <path d="M312 18 l16 6 -16 6 4-6z" fill="#f2f7ee" transform="rotate(8 320 24)"/>
+      </svg>
+      <div class="arc-labels">
+        <div>FRA · AMS<small>Frankfurt / Amsterdam</small></div>
+        <div style="text-align:right">GYE · UIO<small>Guayaquil / Quito</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TOP FLIGHTS ================= -->
+  <section aria-labelledby="top-h">
+    <h2 id="top-h">Alle Flugoptionen</h2>
+    <p class="sub">Sortiert nach Preis, günstigste zuerst · Stand der verifizierten Suche: 15.12.2026 · alle Preise Hin- und Rückflug</p>
+
+    <div class="flights">
+      <!-- Günstigster -->
+      <article class="card flight best">
+        <span class="badge best">Günstigster Flug</span><span class="rank">#1</span>
+        <div class="route">
+          <span class="code">FRA</span><span class="arrow">→</span><span class="code">UIO</span>
+          <span class="city">Frankfurt → Quito</span>
+        </div>
+        <p class="dates">19.10. – 02.11.2027 <span>· 14 Nächte</span></p>
+        <div class="price">
+          <span class="amount">1.947&nbsp;€</span>
+          <span class="per">gesamt für 2 Personen · 973,50&nbsp;€ pro Person</span>
+        </div>
+        <span class="delta good" style="align-self:flex-start">Baseline — unser Startpreis</span>
+        <ul class="facts">
+          <li><span class="k">Anbieter</span><span>Airline aus der Suche nicht bekannt — über Google Flights gefunden</span></li>
+          <li><span class="k">Route</span><span>Frankfurt (FRA) → Quito (UIO) und zurück</span></li>
+          <li><span class="k">Daten</span><span>19.10.2027 – 02.11.2027 (14 Nächte)</span></li>
+          <li><span class="k">Stopps</span><span>2 Stopps</span></li>
+          <li><span class="k">Reisezeit</span><span>über 22 Stunden</span></li>
+          <li><span class="k">Preis</span><span>1.947&nbsp;€ gesamt für 2 · 973,50&nbsp;€ pro Person</span></li>
+          <li><span class="k">Gepäck</span><span>Aufgabegepäck im geprüften Tarif nicht ausgewiesen</span></li>
+        </ul>
+        <p class="src">Quelle: <b>verifizierte Suche (Google Flights)</b> · geprüft am <b>15.12.2026</b></p>
+        <div class="verdict"><p><b>Der Preis-Champion</b> — aber die Anreise ist lang und mit zwei Umstiegen anstrengend. Gut als Maßstab, nicht unbedingt als Buchung.</p></div>
+      </article>
+
+      <!-- Empfohlen -->
+      <article class="card flight">
+        <span class="badge rec">Empfohlen</span><span class="rank">#2</span>
+        <div class="route">
+          <span class="code">AMS</span><span class="arrow">→</span><span class="code">GYE</span>
+          <span class="city">Amsterdam → Guayaquil</span>
+        </div>
+        <p class="dates">24.10. – 07.11.2027 <span>· 14 Nächte</span></p>
+        <div class="price">
+          <span class="amount">1.976&nbsp;€</span>
+          <span class="per">gesamt für 2 Personen · 988,00&nbsp;€ pro Person</span>
+        </div>
+        <span class="delta" style="align-self:flex-start">nur +29&nbsp;€ gegenüber dem günstigsten</span>
+        <ul class="facts">
+          <li><span class="k">Anbieter</span><span>Air Europa</span></li>
+          <li><span class="k">Route</span><span>Amsterdam (AMS) → Guayaquil (GYE) und zurück</span></li>
+          <li><span class="k">Daten</span><span>24.10.2027 – 07.11.2027 (14 Nächte)</span></li>
+          <li><span class="k">Stopps</span><span>1 Stopp in Madrid</span></li>
+          <li><span class="k">Reisezeit</span><span>in der Suche nicht festgehalten</span></li>
+          <li><span class="k">Preis</span><span>1.976&nbsp;€ gesamt für 2 · 988,00&nbsp;€ pro Person</span></li>
+          <li><span class="k">Gepäck</span><span>Aufgabegepäck im geprüften Tarif nicht ausgewiesen</span></li>
+        </ul>
+        <p class="src">Quelle: <b>verifizierte Suche (Google Flights)</b> · geprüft am <b>15.12.2026</b></p>
+        <div class="verdict"><p><b>Unser Favorit:</b> Für 29&nbsp;€ mehr gibt es nur einen Stopp statt zwei — deutlich entspannter anzukommen.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Routen &amp; Flughäfen im Vergleich</h2>
+    <p class="sub">Ab Leverkusen lohnen sich Frankfurt und Amsterdam. Düsseldorf und Köln schauen wir nur an, wenn sie deutlich günstiger werden.</p>
+    <div class="compare">
+      <div class="row">
+        <div>
+          <div class="r-route"><span class="mono">FRA → UIO</span> Frankfurt – Quito</div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+        <div class="r-note">Günstigster Preis, aber 2 Stopps und über 22 Std. Reisezeit.</div>
+        <div class="r-price">1.947&nbsp;€<small>für beide · 973,50&nbsp;€ p. P.</small></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="r-route"><span class="mono">AMS → GYE</span> Amsterdam – Guayaquil</div>
+          <div class="bar"><i class="terra" style="width:98.5%"></i></div>
+        </div>
+        <div class="r-note">Empfohlen: Air Europa, nur 1 Stopp in Madrid.</div>
+        <div class="r-price">1.976&nbsp;€<small>für beide · 988,00&nbsp;€ p. P.</small></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="r-route"><span class="mono">DUS / CGN</span> Düsseldorf / Köln</div>
+          <div class="bar"><i class="grey" style="width:72%"></i></div>
+        </div>
+        <div class="r-note">In Stichproben 400–700&nbsp;€ teurer als FRA/AMS — aktuell keine Option.</div>
+        <div class="r-price">+400–700&nbsp;€<small>gegenüber FRA/AMS</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORY ================= -->
+  <section aria-labelledby="hist-h">
+    <h2 id="hist-h">Preisverlauf</h2>
+    <p class="sub">Wir prüfen alle zwei Wochen und tragen jeden neuen Bestpreis hier ein. Startpunkt ist die Baseline vom 15.12.2026.</p>
+    <div class="history-grid">
+      <div class="card chart-wrap">
+        <div id="price-chart"></div>
+        <table class="hist-table" aria-label="Alle Preismessungen">
+          <thead><tr><th>Datum</th><th>Route (Bestpreis)</th><th>Preis für 2</th></tr></thead>
+          <tbody id="hist-rows"></tbody>
+        </table>
+      </div>
+      <div class="stat-list">
+        <div class="stat">
+          <div class="s-label">Aktueller Bestpreis</div>
+          <div class="s-value">1.947&nbsp;€</div>
+          <div class="s-note">gesamt für beide · 973,50&nbsp;€ pro Person · Frankfurt–Quito</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Nächste Prüfung</div>
+          <div class="s-value">29.12.2026</div>
+          <div class="s-note" id="countdown">alle zwei Wochen, automatisch</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">Alarm-Schwelle</div>
+          <div class="s-value">≤ 1.847&nbsp;€</div>
+          <div class="s-note">100&nbsp;€ unter der Baseline — dann melden wir uns sofort</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WINDOW + ALERTS ================= -->
+  <section aria-labelledby="win-h">
+    <div class="grid2">
+      <div class="card">
+        <h2 id="win-h">Was schon buchbar ist</h2>
+        <p class="sub">Ehrlich gesagt: Der Winter ist noch nicht komplett offen.</p>
+        <div class="window">
+          <div class="win">
+            <span class="dot open"></span>
+            <div><b>Oktober bis 09.11.2027 — buchbar &amp; verglichen</b>
+            <span>Beide Top-Optionen oben liegen in diesem Fenster.</span></div>
+          </div>
+          <div class="win">
+            <span class="dot closed"></span>
+            <div><b>Ende November 2027 bis Januar 2028 — noch nicht buchbar</b>
+            <span>Weiter als bis 09.11.2027 war bei der Suche noch nichts freigeschaltet. Sobald die Winterdaten öffnen, vergleichen wir sie mit — das kann günstiger werden.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Wann wir uns melden</h2>
+        <p class="sub">Kein Spam — nur, wenn es sich wirklich lohnt.</p>
+        <ol class="alert-rules">
+          <li><span class="n">1</span><p><b>Mindestens 100&nbsp;€ günstiger</b><br><span class="hint">Bestpreis fällt auf 1.847&nbsp;€ oder darunter.</span></p></li>
+          <li><span class="n">2</span><p><b>Deutlich bessere Route</b><br><span class="hint">Zum Beispiel nur 1 Stopp zum gleichen oder niedrigeren Preis.</span></p></li>
+          <li><span class="n">3</span><p><b>Winterdaten werden buchbar</b><br><span class="hint">Ende Nov 2027 – Jan 2028 öffnet sich und wird sofort verglichen.</span></p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note"><b>Vor dem Buchen prüfen:</b> In den geprüften Tarifen war Aufgabegepäck nicht ausgewiesen. Ob Koffer inklusive sind oder extra kosten, klären wir vor jeder Buchung — sonst wird der „günstigste“ Flug schnell teurer als gedacht.</div>
+  </section>
+
+  <footer>
+    Ecuador-Flugtracker für Leon &amp; Ana · Preise: verifizierte Suche vom 15.12.2026, gesamt für 2 Personen, Hin- und Rückflug · Nächste automatische Prüfung: 29.12.2026
+  </footer>
+</main>
+
+<script>
+  /* ============================================================
+     PREISVERLAUF-DATEN — hier neue Messpunkte ergänzen!
+     Bei jeder Prüfung (alle zwei Wochen) einfach eine neue Zeile
+     in PRICE_HISTORY eintragen, z. B.:
+       { date: '2026-12-29', price: 1899, route: 'FRA → UIO' },
+     Chart und Tabelle aktualisieren sich automatisch.
+     price = Gesamtpreis für 2 Personen in Euro.
+     ============================================================ */
+  var PRICE_HISTORY = [
+    { date: '2026-12-15', price: 1947, route: 'FRA \u2192 UIO', label: 'Baseline' }
+    /* nächste Messpunkte hier darunter einfügen */
+  ];
+  var NEXT_CHECK = '2026-12-29';   /* Termin der nächsten Prüfung */
+  var ALERT_PRICE = 1847;          /* Alarm-Schwelle: 100 \u20ac unter Baseline */
+
+  (function renderChart(){
+    var pts = PRICE_HISTORY.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    var W=560,H=270,L=74,R=24,T=34,B=44;
+    var prices = pts.map(function(p){return p.price;}).concat([ALERT_PRICE]);
+    var min = Math.floor((Math.min.apply(null,prices)-80)/100)*100;
+    var max = Math.ceil((Math.max.apply(null,prices)+80)/100)*100;
+    if(max-min < 300) max = min+300;
+    var dates = pts.map(function(p){return p.date;}).concat([NEXT_CHECK]);
+    var t0 = new Date(dates[0]+'T00:00:00').getTime();
+    var t1 = new Date(dates[dates.length-1]+'T00:00:00').getTime();
+    if(t1===t0) t1 = t0 + 14*86400000;
+    function x(d){ return L + (new Date(d+'T00:00:00').getTime()-t0)/(t1-t0)*(W-L-R-40) + 20; }
+    function y(v){ return T + (max-v)/(max-min)*(H-T-B); }
+    function eur(v){ return v.toLocaleString('de-DE') + ' \u20ac'; }
+    function dstr(d){ var p=d.split('-'); return p[2]+'.'+p[1]+'.'+p[0]; }
+    var g='';
+    for(var v=min; v<=max; v+=100){
+      g += '<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="var(--line)"/>';
+      g += '<text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="12">'+eur(v)+'</text>';
+    }
+    g += '<line x1="'+L+'" y1="'+y(ALERT_PRICE)+'" x2="'+(W-R)+'" y2="'+y(ALERT_PRICE)+'" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    g += '<text x="'+(W-R)+'" y="'+(y(ALERT_PRICE)-8)+'" text-anchor="end" fill="var(--terra)" font-size="12" font-weight="700">Alarm ab '+eur(ALERT_PRICE)+' (\u2212100 \u20ac)</text>';
+    /* Verbindungslinie der Messpunkte + gestrichelt zur nächsten Prüfung */
+    if(pts.length>1){
+      g += '<polyline fill="none" stroke="var(--green2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+
+           pts.map(function(p){return x(p.date)+','+y(p.price);}).join(' ')+'"/>';
+    }
+    var last = pts[pts.length-1];
+    g += '<line x1="'+x(last.date)+'" y1="'+y(last.price)+'" x2="'+x(NEXT_CHECK)+'" y2="'+y(last.price)+'" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round" opacity=".65"/>';
+    pts.forEach(function(p){
+      g += '<circle cx="'+x(p.date)+'" cy="'+y(p.price)+'" r="8" fill="var(--lime)" stroke="var(--green)" stroke-width="3"/>';
+      g += '<text x="'+x(p.date)+'" y="'+(y(p.price)-18)+'" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="700">'+eur(p.price)+'</text>';
+      g += '<text x="'+x(p.date)+'" y="'+(H-22)+'" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="600">'+dstr(p.date)+(p.label?' \u00b7 '+p.label:'')+'</text>';
+    });
+    g += '<circle cx="'+x(NEXT_CHECK)+'" cy="'+y(last.price)+'" r="8" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="3 4"/>';
+    g += '<text x="'+x(NEXT_CHECK)+'" y="'+(y(last.price)-18)+'" text-anchor="middle" fill="var(--muted)" font-size="14" font-weight="700">?</text>';
+    g += '<text x="'+x(NEXT_CHECK)+'" y="'+(H-22)+'" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="600">'+dstr(NEXT_CHECK)+' \u00b7 n\u00e4chste Pr\u00fcfung</text>';
+    document.getElementById('price-chart').innerHTML =
+      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Preisverlauf-Chart, Baseline '+eur(pts[0].price)+' am '+dstr(pts[0].date)+'">'+g+'</svg>';
+    /* Tabelle */
+    var rows = pts.map(function(p){
+      return '<tr><td>'+dstr(p.date)+(p.label?' ('+p.label+')':'')+'</td><td>'+p.route+'</td><td class="price-cell">'+eur(p.price)+'</td></tr>';
+    }).join('');
+    rows += '<tr class="next"><td>'+dstr(NEXT_CHECK)+'</td><td>n\u00e4chste Pr\u00fcfung</td><td class="price-cell">\u2013</td></tr>';
+    document.getElementById('hist-rows').innerHTML = rows;
+  })();
+
+  /* Countdown zur nächsten Prüfung */
+  (function(){
+    var el = document.getElementById('countdown');
+    var target = new Date(NEXT_CHECK+'T00:00:00');
+    var now = new Date();
+    var days = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    if(days > 1) el.textContent = 'in ' + days + ' Tagen \u00b7 danach alle zwei Wochen';
+    else if(days === 1) el.textContent = 'morgen \u00b7 danach alle zwei Wochen';
+    else if(days === 0) el.textContent = 'heute f\u00e4llig';
+    else el.textContent = 'Pr\u00fcfung f\u00e4llig \u2014 neuer Stand folgt';
+  })();
+</script>
+</body>
+</html>

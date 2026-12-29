@@ -1,24 +1,24 @@
 {
   "alarmSchwelle": 1847,
   "buchbar": {
-    "geschlossen": {
-      "text": {
-        "de": "Weiter als bis 09.11.2027 war bei der Suche noch nichts freigeschaltet. Sobald die Winterdaten öffnen, vergleichen wir sie mit — das kann günstiger werden.",
-        "es": "En la búsqueda aún no había nada disponible más allá del 09.11.2027. En cuanto se abran las fechas de invierno, las compararemos: puede salir más barato."
-      },
+    "offen": {
       "titel": {
-        "de": "Ende November 2027 bis Januar 2028 — noch nicht buchbar",
-        "es": "Finales de noviembre de 2027 a enero de 2028 — aún no reservable"
+        "de": "Oktober bis 23.11.2027 — buchbar & verglichen",
+        "es": "Octubre hasta el 23.11.2027 — reservable y comparado"
+      },
+      "text": {
+        "de": "Das Buchungsfenster reicht jetzt bis 23.11.2027. Die Düsseldorf-Option oben nutzt es mit Rückflug am 21.11.2027.",
+        "es": "La ventana de reserva llega ahora hasta el 23.11.2027. La opción desde Düsseldorf la aprovecha con regreso el 21.11.2027."
       }
     },
-    "offen": {
-      "text": {
-        "de": "Beide Top-Optionen oben liegen in diesem Fenster.",
-        "es": "Las dos mejores opciones de arriba están en este periodo."
-      },
+    "geschlossen": {
       "titel": {
-        "de": "Oktober bis 09.11.2027 — buchbar & verglichen",
-        "es": "Octubre hasta el 09.11.2027 — reservable y comparado"
+        "de": "Ab 24.11.2027 bis Januar 2028 — noch nicht buchbar",
+        "es": "Desde el 24.11.2027 hasta enero de 2028 — aún no reservable"
+      },
+      "text": {
+        "de": "Weiter als bis 23.11.2027 war bei der Suche noch nichts freigeschaltet. Sobald die Winterdaten öffnen, vergleichen wir sie mit.",
+        "es": "En la búsqueda aún no había nada disponible más allá del 23.11.2027. En cuanto se abran las fechas de invierno, las compararemos."
       }
     }
   },
@@ -28,15 +28,21 @@
       "label": "Baseline",
       "preis": 1947,
       "route": "FRA → UIO"
+    },
+    {
+      "datum": "2026-12-29",
+      "label": "Prüfung 29.12.",
+      "preis": 1873,
+      "route": "FRA → UIO"
     }
   ],
-  "naechstePruefung": "2026-12-29",
+  "naechstePruefung": "2027-01-12",
   "optionen": [
     {
       "id": "fra-uio",
       "empfohlen": false,
-      "anbieter": "Air Canada / Avianca",
-      "airline": "Air Canada",
+      "anbieter": "Delta / Air France / Aeromexico / LATAM",
+      "airline": "Delta",
       "von": {
         "code": "FRA",
         "stadt": {
@@ -51,18 +57,18 @@
           "es": "Quito"
         }
       },
-      "hinflug": "2027-10-19",
-      "rueckflug": "2027-11-02",
+      "hinflug": "2027-10-26",
+      "rueckflug": "2027-11-09",
       "stopps": 2,
       "stoppOrt": {
-        "de": "Toronto und Bogotá",
-        "es": "Toronto y Bogotá"
+        "de": "New York JFK und Atlanta",
+        "es": "Nueva York JFK y Atlanta"
       },
       "reisezeit": {
-        "de": "22 Std. 30 Min. hin, 20 Std. 10 Min. zurück",
-        "es": "22 h 30 min ida, 20 h 10 min vuelta"
+        "de": "38 Std. 9 Min. hin, 25 Std. 45 Min. zurück",
+        "es": "38 h 9 min ida, 25 h 45 min vuelta"
       },
-      "preisGesamt": 1947,
+      "preisGesamt": 1873,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
@@ -71,14 +77,58 @@
           "es": "El campeón en precio"
         },
         "text": {
-          "de": "— aber die Anreise ist lang und mit zwei Umstiegen anstrengend. Gut als Maßstab, nicht unbedingt als Buchung.",
-          "es": "— pero el viaje es largo y con dos escalas se hace pesado. Bueno como referencia, no necesariamente para reservar."
+          "de": "— aber 38 Stunden hin mit zwei Umstiegen: nur als Maßstab, nicht als Buchung.",
+          "es": "— pero 38 horas de ida con dos escalas: solo como referencia, no para reservar."
+        }
+      }
+    },
+    {
+      "id": "dus-gye",
+      "empfohlen": true,
+      "anbieter": "Air Europa",
+      "airline": "Air Europa",
+      "von": {
+        "code": "DUS",
+        "stadt": {
+          "de": "Düsseldorf",
+          "es": "Düsseldorf"
+        }
+      },
+      "nach": {
+        "code": "GYE",
+        "stadt": {
+          "de": "Guayaquil",
+          "es": "Guayaquil"
+        }
+      },
+      "hinflug": "2027-11-07",
+      "rueckflug": "2027-11-21",
+      "stopps": 1,
+      "stoppOrt": {
+        "de": "Madrid",
+        "es": "Madrid"
+      },
+      "reisezeit": {
+        "de": "18 Std. 30 Min. hin",
+        "es": "18 h 30 min ida"
+      },
+      "preisGesamt": 1900,
+      "gepaeck": "nichtAusgewiesen",
+      "quelle": "Google Flights",
+      "bewertung": {
+        "titel": {
+          "de": "Unser Favorit:",
+          "es": "Nuestro favorito:"
+        },
+        "text": {
+          "de": "Ab Düsseldorf, nur ein Stopp in Madrid und günstiger als die bisherige Bestroute — dazu späte Daten im November.",
+          "es": "Desde Düsseldorf, solo una escala en Madrid y más barato que la mejor ruta anterior, además con fechas tardías en noviembre."
         }
       }
     },
     {
       "id": "ams-gye",
-      "empfohlen": true,
+      "empfohlen": false,
       "anbieter": "Air Europa",
       "airline": "Air Europa",
       "von": {
@@ -95,129 +145,41 @@
           "es": "Guayaquil"
         }
       },
-      "hinflug": "2027-10-24",
-      "rueckflug": "2027-11-07",
+      "hinflug": "2027-10-25",
+      "rueckflug": "2027-11-08",
       "stopps": 1,
       "stoppOrt": {
-        "de": "Madrid",
-        "es": "Madrid"
+        "de": "Madrid (langer Aufenthalt)",
+        "es": "Madrid (escala larga)"
       },
       "reisezeit": {
-        "de": "18 Std. 15 Min. hin",
-        "es": "18 h 15 min ida"
+        "de": "42 Std. 15 Min. hin",
+        "es": "42 h 15 min ida"
       },
-      "preisGesamt": 1976,
+      "preisGesamt": 1916,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
         "titel": {
-          "de": "Unser Favorit:",
-          "es": "Nuestro favorito:"
+          "de": "Günstig, aber sehr lang",
+          "es": "Barato, pero muy largo"
         },
         "text": {
-          "de": "Für 29 € mehr gibt es nur einen Stopp statt zwei — deutlich entspannter anzukommen.",
-          "es": "Por 29 € más hay solo una escala en vez de dos: se llega mucho más relajado."
+          "de": "— nur ein Stopp, aber fast 28 Stunden Aufenthalt in Madrid machen die Anreise zäh.",
+          "es": "— solo una escala, pero casi 28 horas de espera en Madrid hacen el viaje muy pesado."
         }
       }
     },
     {
-      "id": "fra-gye",
+      "id": "cgn-uio",
       "empfohlen": false,
-      "anbieter": "Air Canada / Avianca",
+      "anbieter": "Lufthansa City Airlines / Air Canada / Avianca",
       "airline": "Air Canada",
       "von": {
-        "code": "FRA",
+        "code": "CGN",
         "stadt": {
-          "de": "Frankfurt",
-          "es": "Fráncfort"
-        }
-      },
-      "nach": {
-        "code": "GYE",
-        "stadt": {
-          "de": "Guayaquil",
-          "es": "Guayaquil"
-        }
-      },
-      "hinflug": "2027-10-19",
-      "rueckflug": "2027-11-02",
-      "stopps": 2,
-      "stoppOrt": {
-        "de": "Toronto und Bogotá",
-        "es": "Toronto y Bogotá"
-      },
-      "reisezeit": {
-        "de": "22 Std. 45 Min. hin",
-        "es": "22 h 45 min ida"
-      },
-      "preisGesamt": 2090,
-      "gepaeck": "nichtAusgewiesen",
-      "quelle": "Google Flights",
-      "bewertung": {
-        "titel": {
-          "de": "Frankfurt nach Guayaquil",
-          "es": "Fráncfort a Guayaquil"
-        },
-        "text": {
-          "de": "— gleiche Strecke wie der Preis-Champion, nur nach Guayaquil. Mit Air Europa und einem Stopp gibt es sie für 2.112 €.",
-          "es": "— la misma ruta que el campeón en precio, pero a Guayaquil. Con Air Europa y una escala cuesta 2.112 €."
-        }
-      }
-    },
-    {
-      "id": "dus-gye",
-      "empfohlen": false,
-      "anbieter": "KLM",
-      "airline": "KLM",
-      "von": {
-        "code": "DUS",
-        "stadt": {
-          "de": "Düsseldorf",
-          "es": "Düsseldorf"
-        }
-      },
-      "nach": {
-        "code": "GYE",
-        "stadt": {
-          "de": "Guayaquil",
-          "es": "Guayaquil"
-        }
-      },
-      "hinflug": "2027-10-26",
-      "rueckflug": "2027-11-09",
-      "stopps": 2,
-      "stoppOrt": {
-        "de": "Amsterdam und Quito",
-        "es": "Ámsterdam y Quito"
-      },
-      "reisezeit": {
-        "de": "17 Std. 40 Min. hin",
-        "es": "17 h 40 min ida"
-      },
-      "preisGesamt": 2102,
-      "gepaeck": "nichtAusgewiesen",
-      "quelle": "Google Flights",
-      "bewertung": {
-        "titel": {
-          "de": "Ab Düsseldorf konkurrenzfähig",
-          "es": "Desde Düsseldorf, competitivo"
-        },
-        "text": {
-          "de": "— Düsseldorf ist näher an Leverkusen und preislich nah dran.",
-          "es": "— Düsseldorf está más cerca de Leverkusen y el precio es cercano."
-        }
-      }
-    },
-    {
-      "id": "dus-uio",
-      "empfohlen": false,
-      "anbieter": "KLM",
-      "airline": "KLM",
-      "von": {
-        "code": "DUS",
-        "stadt": {
-          "de": "Düsseldorf",
-          "es": "Düsseldorf"
+          "de": "Köln",
+          "es": "Colonia"
         }
       },
       "nach": {
@@ -227,36 +189,36 @@
           "es": "Quito"
         }
       },
-      "hinflug": "2027-10-26",
-      "rueckflug": "2027-11-09",
-      "stopps": 1,
+      "hinflug": "2027-10-20",
+      "rueckflug": "2027-11-03",
+      "stopps": 3,
       "stoppOrt": {
-        "de": "Amsterdam",
-        "es": "Ámsterdam"
+        "de": "München, Montreal und Bogotá",
+        "es": "Múnich, Montreal y Bogotá"
       },
       "reisezeit": {
-        "de": "15 Std. 30 Min. hin",
-        "es": "15 h 30 min ida"
+        "de": "26 Std. 20 Min. hin",
+        "es": "26 h 20 min ida"
       },
-      "preisGesamt": 2184,
+      "preisGesamt": 1949,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
         "titel": {
-          "de": "Nur ein Stopp ab Düsseldorf",
-          "es": "Solo una escala desde Düsseldorf"
+          "de": "Ab Köln günstiger geworden",
+          "es": "Desde Colonia, más barato"
         },
         "text": {
-          "de": "— kurze Reisezeit und naher Abflug, dafür gut 200 € über dem Bestpreis.",
-          "es": "— viaje corto y salida cercana, pero unos 200 € por encima del mejor precio."
+          "de": "— preislich okay, aber drei Umstiege bleiben anstrengend.",
+          "es": "— precio aceptable, pero tres escalas siguen siendo pesadas."
         }
       }
     },
     {
       "id": "ams-uio",
       "empfohlen": false,
-      "anbieter": "British Airways / American",
-      "airline": "British Airways",
+      "anbieter": "Air Europa",
+      "airline": "Air Europa",
       "von": {
         "code": "AMS",
         "stadt": {
@@ -271,18 +233,18 @@
           "es": "Quito"
         }
       },
-      "hinflug": "2027-10-12",
-      "rueckflug": "2027-10-26",
-      "stopps": 2,
+      "hinflug": "2027-10-19",
+      "rueckflug": "2027-11-02",
+      "stopps": 1,
       "stoppOrt": {
-        "de": "London und Miami",
-        "es": "Londres y Miami"
+        "de": "Madrid (langer Aufenthalt)",
+        "es": "Madrid (escala larga)"
       },
       "reisezeit": {
-        "de": "20 Std. 54 Min. hin",
-        "es": "20 h 54 min ida"
+        "de": "41 Std. 45 Min. hin",
+        "es": "41 h 45 min ida"
       },
-      "preisGesamt": 2218,
+      "preisGesamt": 1974,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
@@ -291,21 +253,65 @@
           "es": "Ámsterdam a Quito"
         },
         "text": {
-          "de": "— teurer als Guayaquil ab Amsterdam, ohne Vorteil.",
-          "es": "— más caro que Guayaquil desde Ámsterdam, sin ventaja."
+          "de": "— deutlich günstiger als zuletzt, aber mit fast 28 Stunden Aufenthalt in Madrid.",
+          "es": "— mucho más barato que antes, pero con casi 28 horas de espera en Madrid."
         }
       }
     },
     {
-      "id": "cgn-uio",
+      "id": "fra-gye",
       "empfohlen": false,
-      "anbieter": "Lufthansa City Airlines / United",
-      "airline": "United",
+      "anbieter": "Air Europa",
+      "airline": "Air Europa",
       "von": {
-        "code": "CGN",
+        "code": "FRA",
         "stadt": {
-          "de": "Köln",
-          "es": "Colonia"
+          "de": "Frankfurt",
+          "es": "Fráncfort"
+        }
+      },
+      "nach": {
+        "code": "GYE",
+        "stadt": {
+          "de": "Guayaquil",
+          "es": "Guayaquil"
+        }
+      },
+      "hinflug": "2027-10-31",
+      "rueckflug": "2027-11-14",
+      "stopps": 1,
+      "stoppOrt": {
+        "de": "Madrid",
+        "es": "Madrid"
+      },
+      "reisezeit": {
+        "de": "18 Std. 25 Min. hin, 15 Std. 40 Min. zurück",
+        "es": "18 h 25 min ida, 15 h 40 min vuelta"
+      },
+      "preisGesamt": 2012,
+      "gepaeck": "nichtAusgewiesen",
+      "quelle": "Google Flights",
+      "bewertung": {
+        "titel": {
+          "de": "Frankfurt nach Guayaquil",
+          "es": "Fráncfort a Guayaquil"
+        },
+        "text": {
+          "de": "— ein Stopp und angenehme Zeiten, aber über 100 € teurer als ab Düsseldorf.",
+          "es": "— una escala y horarios cómodos, pero más de 100 € más caro que desde Düsseldorf."
+        }
+      }
+    },
+    {
+      "id": "dus-uio",
+      "empfohlen": false,
+      "anbieter": "Iberia / LATAM",
+      "airline": "Iberia",
+      "von": {
+        "code": "DUS",
+        "stadt": {
+          "de": "Düsseldorf",
+          "es": "Düsseldorf"
         }
       },
       "nach": {
@@ -315,36 +321,36 @@
           "es": "Quito"
         }
       },
-      "hinflug": "2027-10-12",
-      "rueckflug": "2027-10-26",
-      "stopps": 2,
+      "hinflug": "2027-10-20",
+      "rueckflug": "2027-11-03",
+      "stopps": 1,
       "stoppOrt": {
-        "de": "München und Houston",
-        "es": "Múnich y Houston"
+        "de": "Madrid",
+        "es": "Madrid"
       },
       "reisezeit": {
-        "de": "21 Std. 30 Min. hin",
-        "es": "21 h 30 min ida"
+        "de": "16 Std. 35 Min. hin",
+        "es": "16 h 35 min ida"
       },
-      "preisGesamt": 2363,
+      "preisGesamt": 2160,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
         "titel": {
-          "de": "Ab Köln am teuersten",
-          "es": "Desde Colonia, lo más caro"
+          "de": "Schnell ab Düsseldorf",
+          "es": "Rápido desde Düsseldorf"
         },
         "text": {
-          "de": "— Köln lohnt sich aktuell nicht, weder beim Preis noch bei der Reisezeit.",
-          "es": "— Colonia no compensa por ahora, ni en precio ni en duración."
+          "de": "— kürzeste Anreise, aber deutlich teurer als Guayaquil ab Düsseldorf.",
+          "es": "— el viaje más corto, pero mucho más caro que Guayaquil desde Düsseldorf."
         }
       }
     },
     {
       "id": "cgn-gye",
       "empfohlen": false,
-      "anbieter": "Turkish Airlines / COPA",
-      "airline": "Turkish Airlines",
+      "anbieter": "Lufthansa City Airlines / Air Canada / Avianca",
+      "airline": "Air Canada",
       "von": {
         "code": "CGN",
         "stadt": {
@@ -359,33 +365,33 @@
           "es": "Guayaquil"
         }
       },
-      "hinflug": "2027-10-05",
-      "rueckflug": "2027-10-19",
+      "hinflug": "2027-10-20",
+      "rueckflug": "2027-11-03",
       "stopps": 3,
       "stoppOrt": {
-        "de": "Istanbul, Bogotá und Panama-Stadt",
-        "es": "Estambul, Bogotá y Ciudad de Panamá"
+        "de": "München, Montreal und Bogotá",
+        "es": "Múnich, Montreal y Bogotá"
       },
       "reisezeit": {
-        "de": "36 Std. 4 Min. hin",
-        "es": "36 h 4 min ida"
+        "de": "26 Std. 35 Min. hin",
+        "es": "26 h 35 min ida"
       },
-      "preisGesamt": 2391,
+      "preisGesamt": 2201,
       "gepaeck": "nichtAusgewiesen",
       "quelle": "Google Flights",
       "bewertung": {
         "titel": {
-          "de": "Sehr lang ab Köln",
-          "es": "Muy largo desde Colonia"
+          "de": "Ab Köln am teuersten",
+          "es": "Desde Colonia, lo más caro"
         },
         "text": {
-          "de": "— drei Stopps und über 36 Stunden: keine echte Option.",
-          "es": "— tres escalas y más de 36 horas: no es una opción real."
+          "de": "— drei Stopps und der höchste Preis: keine echte Option.",
+          "es": "— tres escalas y el precio más alto: no es una opción real."
         }
       }
     }
   ],
   "personen": 2,
-  "stand": "2026-12-15",
+  "stand": "2026-12-29",
   "vergleichExtra": []
 }
